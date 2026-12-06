@@ -3,7 +3,8 @@ import time
 from playwright.sync_api import sync_playwright
 from common import launch, ensure_login, BLOG_ID, BASE
 
-NEW = ["지원금 정책", "신혼집 청약", "혼수 가전 비교", "둘이 가본 곳", "맞벌이 시간 절약"]
+import sys
+NEW = sys.argv[1:] or ["지원금 정책", "신혼집 청약", "혼수 가전 비교", "둘이 가본 곳", "맞벌이 시간 절약"]
 D = BASE / "debug"
 
 

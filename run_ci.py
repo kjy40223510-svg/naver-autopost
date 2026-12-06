@@ -8,7 +8,7 @@ BASE = Path(__file__).parent
 DRY = "--dry" in sys.argv
 now = datetime.now()  # 워크플로에서 TZ=Asia/Seoul
 today = now.strftime("%Y-%m-%d")
-limit = 3
+limit = 5  # 하루 최대 발행 수
 ov = BASE / "posts" / "limit_override.txt"
 if ov.exists():
     for l in ov.read_text(encoding="utf-8").splitlines():

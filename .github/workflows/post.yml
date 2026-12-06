@@ -1,9 +1,8 @@
 name: naver-blog-post
 on:
   schedule:
-    - cron: "0 0 * * *"    # 09:00 KST
-    - cron: "0 4 * * *"    # 13:00 KST
-    - cron: "0 10 * * *"   # 19:00 KST
+    - cron: "0 23 * * *"        # 08:00 KST
+    - cron: "0 2,5,8,11 * * *"  # 11:00, 14:00, 17:00, 20:00 KST
   workflow_dispatch:
     inputs:
       dry:

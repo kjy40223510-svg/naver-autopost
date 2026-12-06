@@ -54,7 +54,7 @@ jobs:
         if: env.TASK == 'refresh'
         run: |
           xvfb-run -a python run_ci.py --refresh
-          if git diff --name-only | grep -q "posts/refresh_log.csv"; then
+          if [ -n "$(git status --porcelain posts/refresh_log.csv)" ]; then
             python make_hub.py && xvfb-run -a python post.py posts/_hub.html --update "$(cat posts/hub.txt)" --publish || true
           fi
       - name: Save back to repo

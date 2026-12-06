@@ -14,7 +14,8 @@ for r in reversed(rows):  # 최신순, 같은 글(재발행) 중복 제거
         seen.add(r["url"]); uniq.append(r)
 CATS = [("지원금 정책", "💰 지원금·세금 혜택", "#7FA28B"), ("신혼집 청약", "🏠 신혼집·청약", "#2E3A59"),
         ("혼수 가전 비교", "🧺 혼수 가전 고르는 법", "#E8A0A8"), ("맞벌이 시간 절약", "⏰ 맞벌이 꿀팁", "#E3B04B"),
-        ("출산·육아 지원금", "👶 출산·육아 지원금", "#7FA28B"), ("신혼부부 대출", "🏦 신혼부부 대출", "#2E3A59")]
+        ("출산·육아 지원금", "👶 출산·육아 지원금", "#6FA8C7"), ("신혼부부 대출", "🏦 신혼부부 대출", "#8E7CB8"),
+        ("웨딩 준비", "💍 웨딩 준비", "#E8A0A8")]
 by = defaultdict(list)
 for r in uniq:
     by[r["category"]].append(r)
@@ -35,6 +36,14 @@ for cat, label, color in CATS:
     L.append("<hr>")
     L.append(f'<p><span style="font-size:19px"><b><span style="color:{color}">{label}</span></b></span></p>')
     L.append("<p>" + "<br>".join(f'✔ <a href="{r["url"]}">{r["title"]}</a>' for r in items) + "</p>")
+import json
+T = json.loads((BASE / "twoofus.json").read_text(encoding="utf-8"))
+L += ["<hr>",
+      '<p><span style="font-size:19px"><b>💌 모바일 청첩장, 무료로 만들어 보세요</b></span></p>',
+      f"<p>제가 <b>직접 만들어 운영하는</b> 무료 모바일 청첩장 <b>{T['name']}</b>예요.</p>",
+      "<p>" + "<br>".join("✔ " + f for f in T["features"]) + "</p>",
+      f'<p>👉 <a href="{T["url"]}?utm_source=naver_blog&utm_medium=hub&utm_campaign=hub">{T["name"]}에서 무료로 만들기</a></p>',
+      f'<p><span style="color:#888888">{T["disclosure"]}</span></p>']
 L += ["<hr>",
       "<!--STICKER: cafe_005-4-->",
       "<p>궁금한 주제가 있으면 <b>댓글로 남겨 주세요 💌</b> 다음 글로 정리해 드릴게요!</p>",

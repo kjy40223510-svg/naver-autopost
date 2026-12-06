@@ -6,6 +6,7 @@ from pathlib import Path
 
 BASE = Path(__file__).parent
 DRY = "--dry" in sys.argv
+REFRESH = "--refresh" in sys.argv  # 기존 글 최신화 모드 (refresh_prompt.md)
 now = datetime.now()  # 워크플로에서 TZ=Asia/Seoul
 today = now.strftime("%Y-%m-%d")
 limit = 5  # 하루 최대 발행 수
@@ -18,7 +19,7 @@ rows = []
 log = BASE / "posts" / "log.csv"
 if log.exists():
     rows = [r for r in csv.DictReader(log.open(encoding="utf-8-sig")) if r["status"] == "PUBLISHED"]
-if not DRY:
+if not DRY and not REFRESH:
     n = sum(r["date"] == today for r in rows)
     if n >= limit:
         print(f"DAILY_LIMIT {n}/{limit}, skip"); sys.exit(0)
@@ -27,7 +28,7 @@ if not DRY:
         if now - last < timedelta(minutes=60):
             print(f"GAP: last publish {last:%H:%M}, skip"); sys.exit(0)
 mode = "DRY_RUN=1 (test mode: run post.py WITHOUT --publish, temp-save only)" if DRY else "DRY_RUN=0 (publish with --publish)"
-prompt = (f"Read daily_prompt.md in the current folder and follow it exactly to write and post one blog post. "
+prompt = (f"Read refresh_prompt.md in the current folder and follow it exactly. Mode: {mode}. Write your final summary in Korean.") if REFRESH else (f"Read daily_prompt.md in the current folder and follow it exactly to write and post one blog post. "
           f"Mode: {mode}. Daily limit today: {limit} posts. Ignore any DRY_RUN environment variable; use this mode. "
           f"Write your final summary in Korean.")
 allowed = ("WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python make_cards.py:*),"

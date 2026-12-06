@@ -1,0 +1,67 @@
+name: blog-maintenance
+on:
+  schedule:
+    - cron: "50 14 * * *"    # 매일 23:50 KST 통계 수집
+    - cron: "30 0 * * 1"     # 월요일 09:30 KST 주간 리포트 (GitHub 이슈 → 메일)
+    - cron: "0 3 1,15 * *"   # 매달 1일·15일 12:00 KST 기존 글 최신화
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "stats | report | refresh"
+        default: "stats"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: naver-blog-post   # 발행 작업과 겹치지 않게
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Seoul
+      PYTHONIOENCODING: utf-8
+      GH_TOKEN: ${{ github.token }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || (github.event.schedule == '50 14 * * *' && 'stats') || (github.event.schedule == '30 0 * * 1' && 'report') || 'refresh' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        if: env.TASK == 'refresh'
+        with: { node-version: "20" }
+      - name: Install
+        if: env.TASK != 'report'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-nanum xvfb
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+          if [ "$TASK" = refresh ]; then npm install -g @anthropic-ai/claude-code; fi
+      - name: Naver cookies
+        if: env.TASK != 'report'
+        run: echo "${{ secrets.NAVER_AUTH_STATE }}" | base64 -d > auth_state.json
+      - name: Stats
+        if: env.TASK == 'stats'
+        run: xvfb-run -a python stats.py
+      - name: Weekly report issue
+        if: env.TASK == 'report'
+        run: |
+          python report.py > report.md
+          gh issue create --title "📊 주간 리포트 $(date +%Y-%m-%d)" --body-file report.md
+      - name: Refresh old posts
+        if: env.TASK == 'refresh'
+        run: |
+          xvfb-run -a python run_ci.py --refresh
+          if git diff --name-only | grep -q "posts/refresh_log.csv"; then
+            python make_hub.py && xvfb-run -a python post.py posts/_hub.html --update "$(cat posts/hub.txt)" --publish || true
+          fi
+      - name: Save back to repo
+        if: always()
+        run: |
+          rm -f auth_state.json
+          git config user.name "naver-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats posts
+          git diff --cached --quiet || (git commit -m "maintenance: $TASK $(date '+%Y-%m-%d %H:%M')" && git pull --rebase && git push)

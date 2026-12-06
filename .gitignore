@@ -1,0 +1,7 @@
+auth_state.json
+profile/
+debug/
+logs/
+__pycache__/
+*.pyc
+cloud/

@@ -1,0 +1,40 @@
+"""공통: 브라우저 실행 + 로그인 보장. 비밀번호는 다루지 않고, 사용자가 창에서 직접 로그인한다."""
+import json, os, time
+from pathlib import Path
+
+BASE = Path(__file__).parent
+BLOG_ID = "two-of-us-wedding"
+STATE = BASE / "auth_state.json"   # 쿠키 저장 파일 (외부 공유 금지)
+
+
+def launch(p):
+    ctx = p.chromium.launch_persistent_context(str(BASE / "profile"), headless=False, locale="ko-KR",
+                                               viewport={"width": 1280, "height": 900})
+    if STATE.exists():
+        ctx.add_cookies(json.loads(STATE.read_text(encoding="utf-8"))["cookies"])
+    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+    return ctx, page
+
+
+def logged_in(ctx):
+    names = {c["name"] for c in ctx.cookies("https://naver.com")}
+    return "NID_AUT" in names and "NID_SES" in names
+
+
+def ensure_login(ctx, page, wait_sec=600):
+    page.goto("https://www.naver.com")
+    time.sleep(2)
+    if not logged_in(ctx) and os.environ.get("CI"):
+        raise SystemExit("NEED_LOGIN: 네이버 쿠키 만료 - PC에서 login.py로 다시 로그인 후 NAVER_AUTH_STATE 시크릿 갱신 필요")
+    if not logged_in(ctx):
+        page.goto("https://nid.naver.com/nidlogin.login")
+        print("NEED_LOGIN: 브라우저 창에서 직접 로그인해 주세요 ('로그인 상태 유지' 체크 권장)", flush=True)
+        for _ in range(wait_sec):
+            if logged_in(ctx):
+                break
+            time.sleep(1)
+        else:
+            raise SystemExit("LOGIN_TIMEOUT")
+        time.sleep(2)
+    STATE.write_text(json.dumps(ctx.storage_state(), ensure_ascii=False), encoding="utf-8")
+    print("LOGIN_OK", flush=True)

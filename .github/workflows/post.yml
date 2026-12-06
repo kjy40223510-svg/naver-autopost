@@ -39,6 +39,12 @@ jobs:
         run: echo "${{ secrets.NAVER_AUTH_STATE }}" | base64 -d > auth_state.json
       - name: Write and post
         run: xvfb-run -a python run_ci.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry) && '--dry' || '' }}
+      - name: Update hub post (모음글)
+        if: success() && !(github.event_name == 'workflow_dispatch' && inputs.dry)
+        run: |
+          if git diff -U0 posts/log.csv | grep -q '^+.*PUBLISHED'; then
+            python make_hub.py && xvfb-run -a python post.py posts/_hub.html --update "$(cat posts/hub.txt)" --publish || echo "HUB_UPDATE_FAILED"
+          else echo "no new post"; fi
       - name: Save posts/log back to repo
         if: always()
         run: |

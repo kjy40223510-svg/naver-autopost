@@ -31,7 +31,7 @@ prompt = (f"Read daily_prompt.md in the current folder and follow it exactly to 
           f"Mode: {mode}. Daily limit today: {limit} posts. Ignore any DRY_RUN environment variable; use this mode. "
           f"Write your final summary in Korean.")
 allowed = ("WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python make_cards.py:*),"
-           "Bash(python post.py:*),Bash(python count_chars.py:*)")
+           "Bash(python post.py:*),Bash(python count_chars.py:*),Bash(python keywords.py:*)")
 print("start claude:", mode, flush=True)
 r = subprocess.run(["claude", "-p", prompt, "--allowedTools", allowed], cwd=BASE)
 sys.exit(r.returncode)

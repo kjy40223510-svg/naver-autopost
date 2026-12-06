@@ -45,7 +45,7 @@ try {
     $env:PYTHONIOENCODING = "utf-8"
     [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
     $OutputEncoding = [System.Text.Encoding]::UTF8
-    $allowed = "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python make_cards.py:*),Bash(python post.py:*),Bash(python count_chars.py:*)"
+    $allowed = "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash(python make_cards.py:*),Bash(python post.py:*),Bash(python count_chars.py:*),Bash(python keywords.py:*)"
     if ($Dry) { $mode = "DRY_RUN=1 (test mode: run post.py WITHOUT --publish, temp-save only)" } else { $mode = "DRY_RUN=0 (publish with --publish)" }
     $prompt = "Read daily_prompt.md in the current folder and follow it exactly to write and post one blog post. Mode: $mode. Daily limit today: $DailyMax posts. Ignore any DRY_RUN environment variable; use this mode. Write your final summary in Korean."
     Write-Log "start claude ($mode)"

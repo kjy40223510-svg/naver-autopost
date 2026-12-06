@@ -14,10 +14,11 @@ UPDATE = sys.argv[sys.argv.index("--update") + 1] if "--update" in sys.argv else
 raw = src.read_text(encoding="utf-8")
 meta = lambda k: (re.search(rf"<!--{k}:\s*(.*?)-->", raw) or [None, ""])[1].strip()
 title, category = meta("TITLE"), meta("CATEGORY")
+NOTICE = meta("NOTICE") == "1"  # <!--NOTICE: 1--> 이면 공지사항으로 등록
 tags = [t.strip() for t in meta("TAGS").split(",") if t.strip()][:10]
 if not title:
     raise SystemExit("NO_TITLE")
-body = re.sub(r"<!--(TITLE|TAGS|CATEGORY):.*?-->", "", raw)
+body = re.sub(r"<!--(TITLE|TAGS|CATEGORY|NOTICE):.*?-->", "", raw)
 body = re.sub(r"<p>\[사진 추천:[^<]*\]</p>\s*", "", body)
 
 
@@ -234,6 +235,16 @@ with sync_playwright() as p:
             page.keyboard.press("Enter"); pause(0.6, 0.9)
         if tag_list(fr) != tags:
             page.screenshot(path=str(D / "post_fail.png")); raise SystemExit(f"TAG_MISMATCH {tag_list(fr)}")
+        if NOTICE:
+            lab = fr.locator("label", has_text="공지사항")
+            print("NOTICE_LABELS", lab.count(), flush=True)
+            if lab.count():
+                box = fr.locator("input#" + (lab.first.get_attribute("for") or "x")) if lab.first.get_attribute("for") else None
+                if not (box and box.count() and box.is_checked()):
+                    lab.first.click(); pause()
+                print("NOTICE_ON", box.is_checked() if box and box.count() else "?", flush=True)
+        if os.environ.get("DEBUG_SHOT") == "1":
+            page.screenshot(path=str(D / "publish_layer.png"))
         fr.locator("button[class*=confirm_btn]").first.click(); pause(5, 6)
         # 발행된 글 번호: 글 목록에서 제목으로 찾기
         url = f"https://blog.naver.com/{BLOG_ID}/{UPDATE}" if UPDATE else None

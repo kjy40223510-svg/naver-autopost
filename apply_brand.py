@@ -3,9 +3,10 @@ import sys, time
 from playwright.sync_api import sync_playwright
 from common import launch, ensure_login, BLOG_ID, BASE
 A = BASE / "assets"; D = BASE / "debug"
-INTRO = ("신혼부부가 꼭 챙길 돈·집·살림 정보를 쉽게 정리해요 💌\n"
-         "지원금·세금 혜택 | 신혼집 청약 | 혼수 가전 고르는 법 | 맞벌이 꿀팁\n"
-         "정부·공공기관 발표 기준으로 확인한 내용만 씁니다.")
+INTRO = ("신혼부부가 꼭 챙길 돈·집·살림 정보를 쉽게 정리해요\n"
+         "지원금·출산육아 | 청약·대출 | 혼수 가전 | 웨딩 준비 | 맞벌이 꿀팁\n"
+         "정부·공공기관 발표 기준으로 확인한 내용만 씁니다.\n"
+         "무료 모바일 청첩장 '투오브어스'도 직접 만들어 운영해요.")
 
 
 def upload(page, fr, btn_cls, img, tag):
@@ -47,9 +48,9 @@ with sync_playwright() as p:
     page.on("dialog", lambda d: (print("DIALOG:", d.message, flush=True), d.accept()))
     page.goto(f"https://admin.blog.naver.com/{BLOG_ID}/config/bloginfo"); time.sleep(5)
     fr = page.frame(name="papermain")
-    if "--cover-only" not in sys.argv: upload(page, fr, "_btnProfileImageUpload", A / "profile_500.png", "PROFILE")
+    if not ({"--cover-only", "--intro-only"} & set(sys.argv)): upload(page, fr, "_btnProfileImageUpload", A / "profile_500.png", "PROFILE")
     fr = page.frame(name="papermain")
-    upload(page, fr, "_btnMobileTitleImageUpload", A / "cover_mobile.png", "COVER")
+    if "--intro-only" not in sys.argv: upload(page, fr, "_btnMobileTitleImageUpload", A / "cover_mobile.png", "COVER")
     fr = page.frame(name="papermain")
     fr.fill("#frmIntroduce", INTRO); time.sleep(0.8)
     page.screenshot(path=str(D / "brand_before_confirm.png"), full_page=True)

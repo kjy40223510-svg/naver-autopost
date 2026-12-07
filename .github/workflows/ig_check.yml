@@ -1,0 +1,36 @@
+name: ig-check
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "확인 후 최신 블로그 글 1개를 인스타에 게시"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: naver-blog-post
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Seoul
+      PYTHONIOENCODING: utf-8
+      CI: "true"
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q pillow
+      - name: Connection check
+        run: python ig_post.py --check
+      - name: Post latest blog post
+        if: inputs.post
+        run: |
+          git config user.name "naver-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python ig_post.py

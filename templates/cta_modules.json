@@ -1,0 +1,26 @@
+{
+  "_comment": "글 원고의 <!--CTA: 이름--> 자리를 post.py가 발행 직전에 이 HTML로 바꾼다. enabled=false면 자리만 지워짐. {campaign}=원고 파일명.",
+  "save": {
+    "enabled": true,
+    "html": "<blockquote><p>📌 나중에 다시 찾기 쉽게 <b>저장</b>해 두세요! 신청 기간이 다가오면 다시 꺼내 보시면 돼요.</p></blockquote>"
+  },
+  "neighbor": {
+    "enabled": true,
+    "html": "<p>신혼부부가 챙길 <b>돈·집·살림 정보</b>를 매일 정리하고 있어요. <span style=\"background-color:#fff59d\"><b>이웃 추가</b></span>해 두시면 새 글을 바로 받아보실 수 있어요 🙌<br>도움이 되셨다면 <b>공감 ❤️</b> 한 번, 궁금한 점은 <b>댓글</b>로 남겨 주세요 💌</p>"
+  },
+  "twoofus": {
+    "enabled": true,
+    "source": "twoofus.json",
+    "_note": "twoofus.json 내용으로 자동 생성 (운영자 표시 포함). 웨딩 준비 카테고리 글에서만 사용."
+  },
+  "affiliate": {
+    "enabled": false,
+    "html": "",
+    "_note": "쿠팡 파트너스 등 제휴 가입 후 활성화. 반드시 '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.' 표시 포함. 혼수 가전 비교 글의 '상황별 선택 가이드' 뒤에 위치."
+  },
+  "guidebook": {
+    "enabled": false,
+    "html": "",
+    "_note": "향후 '신혼부부 돈 정보 체크리스트' 가이드북(PDF/노션) 링크 슬롯."
+  }
+}

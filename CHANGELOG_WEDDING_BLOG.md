@@ -1,0 +1,35 @@
+# CHANGELOG — 두리살림 연구소 자동화
+
+## 2026-12-07 — 품질 루프·수익화 슬롯 도입 (백업 태그: `backup-before-quality-loop`)
+
+### 요약
+상위 노출 글 40개를 구조 벤치마크해 작성 기준을 다시 잡고, 발행 전 **규칙 검사(lint) + 4축 심사(85점)** 를 강제하는 루프를 넣었다. 조용히 실패하던 회차는 이제 실패 메일이 간다.
+
+### 추가
+- `docs/AUDIT_WEDDING_BLOG.md`: 구성 요소 지도, 흐름, 발견 사항 A1~A5, 기준선 점수
+- `scripts/analyze_blog_bench.py`: 네이버 상위 글 구조 지표 수집 (본문 저장 없음) → `benchmark/wedding_blog/data/`, `bench_summary.md`
+- `benchmark/wedding_blog/playbook_nav_blog.md`: 제목·첫 화면·리듬·비교형 흐름·마무리·신뢰·4축 채점표
+- `scripts/review_post.py`: 과장어·지어낸 경험·깨지는 이모지·금지 태그·기준일·운영자 표시·이미지 누락 검사 + 구조 점수
+- `templates/cta_modules.json`: save / neighbor / twoofus(운영자 표시·UTM 자동) / affiliate·guidebook(비활성 슬롯)
+- `posts/reviews/*.json`: 제목·도입 A/B/C 후보, 라운드별 4축 점수 기록
+
+### 변경
+- `daily_prompt.md`: 벤치마크 기반 양식 (제목 28~40자·검색어 시작, 본문 1,700~2,300자, 짧은 문단, 인용구 2~4, 이미지 4~5, 스티커 최대 3), 4축 심사 루프(최대 3회 재작성), CTA 마커
+- `post.py`: `<!--CTA: name-->` 확장, CI 새 글 발행 시 **심사 게이트**(심사 기록 85점 + lint 통과 필수)
+- `run_ci.py`: 스크립트 실행 규칙·허용 목록 수정(11시 회차 권한 거부 원인), 발행 모드에서 새 글이 없으면 exit 3 → 실패 메일, `--dry-run`(오프라인) 추가
+
+### 변경 없음
+`common.py`, `login.py`, GitHub Secrets, `.github/workflows/*.yml`, 발행 시각(08·11·14·17·20시)
+
+### 검증
+- 기준선 (12/7 발행 4편 lint): 70 / 58 / 76 / 70
+- 오프라인 샘플 `posts/20261207_2150_newlywed_income.html`: 1라운드 80점 → 재작성 → **87점 통과**, lint 100, 제목 32자, 본문 1,710자, 이미지 4, log.csv 미변경
+- 게이트 테스트: 심사 기록 없음 → 차단, 80점 → 차단
+
+### 다음 개선 과제
+1. 주간 리포트에 평균 심사 점수·재작성 횟수·실패율 추가
+2. 회차당 실행 시간·NO_NEW_POST 빈도 1주 관찰 → 필요하면 분량 기준 조정
+3. 벤치마크 월 1회 재측정 (`python scripts/analyze_blog_bench.py`)
+4. 쿠팡 파트너스 가입 후 `affiliate` 슬롯 활성화 (공정위 표시 문구 필수)
+5. 투오브어스 Firebase/GA 연결 → UTM 유입 측정
+6. 조회수 상위 글 패턴을 플레이북에 역반영 (stats 누적 후)

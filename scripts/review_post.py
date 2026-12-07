@@ -1,0 +1,81 @@
+"""원고 자동 검사 (규칙 기반 lint + 구조 점수). 4축 심사(LLM) 전에 반드시 통과해야 함.
+사용: python scripts/review_post.py posts/X.html [--kw "메인 키워드"]
+출력: JSON {lint_score, lint_pass, errors[], warnings[], metrics{}}  · lint_pass = 오류 0개 & 점수 80 이상"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from analyze_blog_bench import metrics_from_draft  # noqa: E402
+
+# 과장·단정 (표시광고 리스크) / 지어낸 경험 / 깨지는 이모지 / 깨지는 태그
+HYPE = ["무조건", "역대급", "완벽", "보장", "최저가", "1위", "유일한", "절대 손해", "대박", "꿀템", "강력 추천", "놓치면 후회"]
+FAKE = ["저희 부부", "써보니", "써봤", "다녀왔", "직접 사용해", "제가 받아", "우리 집은 이번에", "실제로 신청해 보니"]
+BAD_EMOJI = "🥲🫶🥹🫠🫡🫣🫢🫤🥸🧌🪄🫰🫱🫲🫳🫴"
+BAD_TAGS = ["<table", "<h1", "<h2", "<h3", "<h4", "<mark", "<script", "<iframe"]
+
+
+def review(path, kw=""):
+    raw = Path(path).read_text(encoding="utf-8")
+    meta = lambda k: (re.search(rf"<!--{k}:\s*(.*?)-->", raw) or [None, ""])[1].strip()
+    title, cat = meta("TITLE"), meta("CATEGORY")
+    tags = [t.strip() for t in meta("TAGS").split(",") if t.strip()]
+    kw = kw or (tags[0] if tags else "")
+    m = metrics_from_draft(path, kw)
+    body = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
+    plain = re.sub(r"<[^>]+>", " ", body)
+    E, W = [], []
+    # --- 오류 (발행 차단)
+    if not title: E.append("제목 없음")
+    if not cat: E.append("카테고리 없음")
+    for w in HYPE:
+        if w in plain: E.append(f"과장 표현: '{w}'")
+    # '100%'는 정책 수치(평균소득 100%)는 허용, 홍보성 결합만 차단
+    for mm in re.finditer(r"100\s*%\s*(무료|보장|당첨|성공|확실|만족|환급)", plain):
+        E.append(f"과장 표현: '{mm.group(0)}'")
+    for w in FAKE:
+        if w in plain: E.append(f"지어낸 경험 의심: '{w}'")
+    for ch in BAD_EMOJI:
+        if ch in raw: E.append(f"네이버에서 깨지는 이모지: {ch}")
+    for t in BAD_TAGS:
+        if t in raw.lower(): E.append(f"서식 깨지는 태그: {t}")
+    if "기준" not in plain[-400:]: E.append("마지막에 기준일 표기 없음")
+    if "투오브어스" in plain and "운영" not in plain and "<!--CTA: twoofus-->" not in raw:
+        E.append("투오브어스 언급에 운영자 표시 없음")
+    for p in re.findall(r"<!--IMG:\s*(.*?)-->", raw):
+        q = Path(p.strip()); q = q if q.is_absolute() else ROOT / q
+        if not q.exists(): E.append(f"이미지 파일 없음: {p.strip()}")
+    # --- 점수 (100점, 항목별 감점)
+    score = 100
+    def need(ok, pts, msg):
+        nonlocal score
+        if not ok: score -= pts; W.append(f"-{pts} {msg}")
+    need(28 <= m["title_len"] <= 42, 6, f"제목 {m['title_len']}자 (권장 28~42)")
+    need(m["kw_pos"] == 0 if kw else True, 6, f"제목이 메인 키워드 '{kw}'로 시작하지 않음")
+    need(bool(m["kw_in_first5"]), 6, "첫 5줄에 메인 키워드 없음")
+    need(raw.find("<blockquote") != -1 and raw.find("<blockquote") < len(raw) * 0.3, 6, "초반 요약 인용구 박스 없음")
+    need(1700 <= m["chars_no_space"] <= 2600, 10, f"본문 {m['chars_no_space']}자 (권장 1,700~2,600)")
+    need(m["avg_para_len"] <= 60, 6, f"문단 평균 {m['avg_para_len']}자 (권장 60자 이하)")
+    need(m["images"] >= 4, 6, f"이미지 {m['images']}장 (권장 4장 이상)")
+    need(m["quotes"] >= 2, 4, f"인용구 {m['quotes']}개 (권장 2개 이상)")
+    need(m["heads"] >= 4, 6, f"소제목 {m['heads']}개 (권장 4개 이상)")
+    need(m["bold"] >= 12, 4, f"굵게 {m['bold']}곳 (권장 12곳 이상)")
+    need(3 <= m["highlight"] <= 6, 4, f"형광펜 {m['highlight']}곳 (권장 3~6)")
+    need(m["list_lines"] >= 6, 4, f"목록 줄 {m['list_lines']} (권장 6 이상)")
+    need(m["stickers"] <= 3, 4, f"스티커 {m['stickers']}개 (최대 3)")
+    need(m["links"] >= 2, 6, "함께 보면 좋은 글 링크 2개 미만")
+    need("<!--CTA: neighbor-->" in raw or "이웃 추가" in plain, 6, "이웃 추가 유도 없음")
+    need("정리하면" in plain, 4, "'정리하면' 결론 문단 없음")
+    if cat == "웨딩 준비":
+        need("<!--CTA: twoofus-->" in raw, 6, "웨딩 준비 글에 투오브어스 CTA 슬롯 없음")
+    score = max(0, score)
+    return {"file": str(path), "title": title, "keyword": kw, "lint_score": score,
+            "lint_pass": not E and score >= 80, "errors": E, "warnings": W, "metrics": m}
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    kw = args[args.index("--kw") + 1] if "--kw" in args else ""
+    r = review(args[0], kw)
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    sys.exit(0 if r["lint_pass"] else 1)

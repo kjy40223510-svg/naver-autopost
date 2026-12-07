@@ -36,6 +36,30 @@ def add_spacing(text):
     return "\n".join(out)
 
 
+def expand_cta(text):
+    """<!--CTA: 이름--> → templates/cta_modules.json 의 HTML (비활성 모듈은 제거)."""
+    import json
+    cfg_p = BASE / "templates" / "cta_modules.json"
+    cfg = json.loads(cfg_p.read_text(encoding="utf-8")) if cfg_p.exists() else {}
+
+    def one(m):
+        name = m.group(1).strip(); mod = cfg.get(name) or {}
+        if not mod.get("enabled"):
+            return ""
+        if mod.get("source") == "twoofus.json":
+            t = json.loads((BASE / "twoofus.json").read_text(encoding="utf-8"))
+            return "\n".join([
+                "<hr>",
+                '<p><span style="font-size:19px"><b>💌 모바일 청첩장, 무료로 만들어 보세요</b></span></p>',
+                f"<p>제가 <b>직접 만들어 운영하는</b> 무료 모바일 청첩장 <b>{t['name']}</b>예요.</p>",
+                "<p>" + "<br>".join("✔ " + f for f in t["features"]) + "</p>",
+                f'<p>👉 <a href="{t["url"]}?utm_source=naver_blog&utm_medium=post&utm_campaign={src.stem}">{t["name"]}에서 무료로 만들기</a></p>',
+                f'<p><span style="color:#888888">{t["disclosure"]}</span></p>'])
+        return mod.get("html", "").replace("{campaign}", src.stem)
+    return re.sub(r"<!--CTA:\s*(.*?)-->", one, text)
+
+
+body = expand_cta(body)
 body = add_spacing(body)
 parts = []
 for chunk in re.split(r"(<!--(?:IMG|STICKER):.*?-->)", body):
@@ -52,6 +76,18 @@ for chunk in re.split(r"(<!--(?:IMG|STICKER):.*?-->)", body):
     elif chunk.strip():
         parts.append(("html", chunk.strip()))
 D = BASE / "debug"; D.mkdir(exist_ok=True)
+if PUBLISH and not UPDATE and os.environ.get("CI") and not src.name.startswith("_") and os.environ.get("SKIP_REVIEW_GATE") != "1":
+    import json as _json
+    sys.path.insert(0, str(BASE / "scripts"))
+    from review_post import review as _review
+    rv_p = BASE / "posts" / "reviews" / f"{src.stem}.json"
+    if not rv_p.exists():
+        raise SystemExit(f"REVIEW_GATE: {rv_p.name} 없음 — daily_prompt 5단계 심사 루프를 먼저 완료하세요")
+    rv = _json.loads(rv_p.read_text(encoding="utf-8"))
+    lint = _review(src)
+    if (rv.get("final_total") or 0) < 85 or not lint["lint_pass"]:
+        raise SystemExit(f"REVIEW_GATE: 심사 {rv.get('final_total')}점 / lint {lint['lint_score']} {lint['errors'][:3]} — 85점·lint 통과 필요")
+    print(f"REVIEW_GATE_OK total={rv.get('final_total')} lint={lint['lint_score']}", flush=True)
 BODY = ".se-components-wrap > .se-component:not(.se-documentTitle)"
 
 

@@ -41,3 +41,7 @@
 ## 2026-12-07 (밤 2)
 - 네이버 검색 대응: lint에 메인 키워드 반복 검사 추가(12회 초과 -6, 2회 미만 -4), daily_prompt에 본문 3~8회 지침
 - 투오브어스 사이트: 푸터 BLOG 링크, robots.txt·sitemap.xml·canonical·OG, 개인 청첩장 noindex (사이트 CHANGELOG.md 참고)
+
+## 2026-12-08 — 인스타그램 연동
+- `ig_post.py`: 블로그 새 글 → @duri_salim_lab 카드 캐러셀 (공식 API, 하루 2개·3시간 간격, 최근 2일 글만). 캡션은 글 제목·요약 인용구·기준일·태그로만 구성. 이미지는 posts/ig/<글>/N.jpg로 커밋 후 raw 주소 사용. 권한·토큰 오류 시 posts/IG_PAUSED.txt로 정지
+- post.yml에 Instagram 단계 추가 (실패해도 블로그 발행 영향 없음). 시크릿 IG_ACCESS_TOKEN·IG_USER_ID 필요

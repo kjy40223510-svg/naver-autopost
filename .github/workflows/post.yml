@@ -53,6 +53,13 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add posts
           git diff --cached --quiet || (git commit -m "post: $(date '+%Y-%m-%d %H:%M')" && git pull --rebase && git push)
+      - name: Instagram card carousel (duri_salim_lab)
+        if: success() && !(github.event_name == 'workflow_dispatch' && inputs.dry)
+        env:
+          CI: "true"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: python ig_post.py || echo "IG_STEP_FAILED (블로그 발행에는 영향 없음)"
       - name: Upload debug
         if: always()
         uses: actions/upload-artifact@v4

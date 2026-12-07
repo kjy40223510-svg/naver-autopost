@@ -3,10 +3,10 @@ import sys, time
 from playwright.sync_api import sync_playwright
 from common import launch, ensure_login, BLOG_ID, BASE
 A = BASE / "assets"; D = BASE / "debug"
-INTRO = ("신혼부부가 꼭 챙길 돈·집·살림 정보를 쉽게 정리해요\n"
-         "지원금·출산육아 | 청약·대출 | 혼수 가전 | 웨딩 준비 | 맞벌이 꿀팁\n"
-         "정부·공공기관 발표 기준으로 확인한 내용만 씁니다.\n"
-         "무료 모바일 청첩장 '투오브어스'도 직접 만들어 운영해요.")
+INTRO = ("안녕하세요, 웨딩마스타예요~\n"
+         "결혼 준비하다 보면 지원금, 청약, 대출… 알아볼 게 끝이 없죠?\n"
+         "찾을 때마다 말이 달라 헷갈리는 것들, 공식 발표 직접 확인해서 쉽게 풀어드릴게요.\n"
+         "무료 모바일 청첩장 '투오브어스'도 제가 만들어 운영하고 있어요 :)")
 
 
 def upload(page, fr, btn_cls, img, tag):
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     fr = page.frame(name="papermain")
     if not ({"--cover-only", "--intro-only"} & set(sys.argv)): upload(page, fr, "_btnProfileImageUpload", A / "profile_500.png", "PROFILE")
     fr = page.frame(name="papermain")
-    if "--intro-only" not in sys.argv: upload(page, fr, "_btnMobileTitleImageUpload", A / "cover_mobile.png", "COVER")
+    if not ({"--intro-only", "--profile-only"} & set(sys.argv)): upload(page, fr, "_btnMobileTitleImageUpload", A / "cover_mobile.png", "COVER")
     fr = page.frame(name="papermain")
     fr.fill("#frmIntroduce", INTRO); time.sleep(0.8)
     page.screenshot(path=str(D / "brand_before_confirm.png"), full_page=True)

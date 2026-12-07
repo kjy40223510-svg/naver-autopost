@@ -37,3 +37,7 @@
 ## 2026-12-07 (밤)
 - 22:00 KST 보충 회차 추가 (`post.yml`): 앞 회차가 실패해 하루 5편이 안 됐을 때만 발행, 다 채웠으면 DAILY_LIMIT로 skip
 - 첫 실전(23:32): 혼인 증여재산공제 글, 4축 86점·lint 100, 게이트 통과·발행 성공
+
+## 2026-12-07 (밤 2)
+- 네이버 검색 대응: lint에 메인 키워드 반복 검사 추가(12회 초과 -6, 2회 미만 -4), daily_prompt에 본문 3~8회 지침
+- 투오브어스 사이트: 푸터 BLOG 링크, robots.txt·sitemap.xml·canonical·OG, 개인 청첩장 noindex (사이트 CHANGELOG.md 참고)

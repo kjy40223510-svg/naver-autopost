@@ -66,6 +66,11 @@ def review(path, kw=""):
     need(m["links"] >= 2, 6, "함께 보면 좋은 글 링크 2개 미만")
     need("<!--CTA: neighbor-->" in raw or "이웃 추가" in plain, 6, "이웃 추가 유도 없음")
     need("정리하면" in plain, 4, "'정리하면' 결론 문단 없음")
+    # 네이버 검색: 키워드 과다 반복(어뷰징 판정)·부족 모두 감점. 최근 글 0~9회 분포 기준
+    if kw:
+        kc = re.sub(r"\s", "", plain).count(kw.replace(" ", ""))
+        need(kc <= 12, 6, f"메인 키워드 본문 {kc}회 반복 (12회 이하 권장 — 네이버 어뷰징 판정 위험)")
+        need(kc >= 2, 4, f"메인 키워드 본문 {kc}회 (2회 이상 권장)")
     if cat == "웨딩 준비":
         need("<!--CTA: twoofus-->" in raw, 6, "웨딩 준비 글에 투오브어스 CTA 슬롯 없음")
     score = max(0, score)

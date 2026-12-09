@@ -1,0 +1,26 @@
+name: keyword-check
+on:
+  workflow_dispatch:
+    inputs:
+      keywords:
+        description: "공백 포함 키워드는 쉼표로 구분"
+        default: "신혼부부 대출 종류,청첩장 뿌리는 시기,2027 혼인신고 지원금,혼인 증여재산공제,신혼부부 전세대출"
+jobs:
+  kw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONIOENCODING: utf-8
+      NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+      NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+      NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+      NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+      NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Score
+        run: |
+          IFS=',' read -ra K <<< "${{ inputs.keywords }}"
+          python keyword_score.py "${K[@]}" --related 20

@@ -66,6 +66,15 @@ def review(path, kw=""):
     need(m["links"] >= 2, 6, "함께 보면 좋은 글 링크 2개 미만")
     need("<!--CTA: neighbor-->" in raw or "이웃 추가" in plain, 6, "이웃 추가 유도 없음")
     need("정리하면" in plain, 4, "'정리하면' 결론 문단 없음")
+    # 제목 패턴 반복(유사문서 판정 위험): 최근 5개 발행 글에 '총정리/한눈에 정리'가 2번 이상이면 감점
+    try:
+        import csv as _csv
+        recent = [r["title"] for r in _csv.DictReader((ROOT / "posts" / "log.csv").open(encoding="utf-8-sig")) if r["status"] == "PUBLISHED"][-5:]
+        pat = re.compile(r"총정리|한눈에 정리")
+        need(not (pat.search(title) and sum(bool(pat.search(t)) for t in recent) >= 2), 8,
+             "제목 '총정리/한눈에 정리' 반복 (최근 5개 중 2개 이상) — 질문형·숫자형·비교형으로 바꾸기")
+    except FileNotFoundError:
+        pass
     # 네이버 검색: 키워드 과다 반복(어뷰징 판정)·부족 모두 감점. 최근 글 0~9회 분포 기준
     if kw:
         kc = re.sub(r"\s", "", plain).count(kw.replace(" ", ""))

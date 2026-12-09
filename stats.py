@@ -17,6 +17,23 @@ with sync_playwright() as p:
     page.goto(f"https://blog.naver.com/PostList.naver?blogId={BLOG_ID}&categoryNo=0&from=postList"); time.sleep(5)
     t2 = page.locator("body").inner_text()
     posts = re.search(r"([\d,]+)\s*개의\s*글", t2)
+    # 게시물별 조회수 순위 + 네이버 검색 유입 키워드 (오늘 기준) → 주제 선정 피드백용
+    views, kws = [], []
+    try:
+        page = ctx.new_page()   # 모바일 뷰를 거친 탭 대신 새 탭
+        page.goto(f"https://admin.blog.naver.com/{BLOG_ID}/stat/today")
+        st = ""
+        for _ in range(15):
+            time.sleep(2)
+            st = chr(10).join(f.evaluate("() => document.body ? document.body.innerText : ''") for f in page.frames)
+            if "게시물별 조회수" in st and "유입경로" in st:
+                break
+        blk = st.split("게시물별 조회수", 1)[1].split("동영상", 1)[0] if "게시물별 조회수" in st else ""
+        views = [(m.group(1).strip(), int(m.group(2))) for m in re.finditer(r"^\d+	(.+?)	(\d+)\s*$", blk, re.M)]
+        kb = st.split("네이버 검색 상세 유입 경로", 1)[1] if "네이버 검색 상세 유입 경로" in st else ""
+        kws = [(m.group(1).strip(), float(m.group(2))) for m in re.finditer(r"^(.+?)	([\d.]+)%\s*$", kb, re.M)][:20]
+    except Exception as e:
+        print("RANK_ERR", str(e)[:100])
     ctx.close()
 row = {"date": datetime.now().strftime("%Y-%m-%d"), "time": datetime.now().strftime("%H:%M"),
        "today": num(today and today.group(1)), "total": num(total and total.group(1)),
@@ -25,3 +42,11 @@ f = BASE / "stats" / "history.csv"; new = not f.exists()
 with f.open("a", encoding="utf-8", newline="") as fp:
     w = csv.DictWriter(fp, fieldnames=list(row)); new and w.writeheader(); w.writerow(row)
 print("STATS", row)
+
+d = datetime.now().strftime("%Y-%m-%d")
+for name, rows, head in (("post_views.csv", views, ["date", "title", "views"]), ("search_keywords.csv", kws, ["date", "keyword", "share_pct"])):
+    f = BASE / "stats" / name; new = not f.exists()
+    with f.open("a", encoding="utf-8", newline="") as fp:
+        w = csv.writer(fp); new and w.writerow(head)
+        for a, b in rows: w.writerow([d, a, b])
+print("VIEWS", views[:10], "KEYWORDS", kws[:10])

@@ -18,7 +18,7 @@ NOTICE = meta("NOTICE") == "1"  # <!--NOTICE: 1--> 이면 공지사항으로 등
 tags = [t.strip() for t in meta("TAGS").split(",") if t.strip()][:10]
 if not title:
     raise SystemExit("NO_TITLE")
-body = re.sub(r"<!--(TITLE|TAGS|CATEGORY|NOTICE):.*?-->", "", raw)
+body = re.sub(r"<!--(TITLE|TAGS|CATEGORY|NOTICE|KW_MONTHLY):.*?-->", "", raw)
 body = re.sub(r"<p>\[사진 추천:[^<]*\]</p>\s*", "", body)
 
 

@@ -40,6 +40,13 @@ def review(path, kw=""):
     for t in BAD_TAGS:
         if t in raw.lower(): E.append(f"서식 깨지는 태그: {t}")
     if "기준" not in plain[-400:]: E.append("마지막에 기준일 표기 없음")
+    # 검색량: 메인 키워드 월 검색수 300 미만이면 발행 차단 (keyword_score.py 결과를 <!--KW_MONTHLY: N--> 로 기록)
+    import os as _os
+    kwm = meta("KW_MONTHLY")
+    if kwm.isdigit():
+        if int(kwm) < 300: E.append(f"메인 키워드 월 검색수 {kwm} (300 미만 — 주제를 바꿀 것)")
+    elif _os.environ.get("NAVER_AD_SECRET"):
+        E.append("KW_MONTHLY 기록 없음 — keyword_score.py 월 검색수를 <!--KW_MONTHLY: N--> 로 남길 것")
     if "투오브어스" in plain and "운영" not in plain and "<!--CTA: twoofus-->" not in raw:
         E.append("투오브어스 언급에 운영자 표시 없음")
     for p in re.findall(r"<!--IMG:\s*(.*?)-->", raw):

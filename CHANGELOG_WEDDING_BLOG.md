@@ -57,3 +57,4 @@
 - stats.py: 글별 조회수(stats/post_views.csv)·유입 검색어(stats/search_keywords.csv) 매일 수집 (admin stat/today)
 - daily_prompt 0-1 성과 피드백(조회수 난 주제의 후속 글 우선, 유입 검색어 그대로 사용), 0-2 롱테일 검색어·제목 패턴 다양화
 - lint: 최근 5개 중 총정리/한눈에 정리 2회 이상이면 -8
+- keyword_score.py: 검색광고 API 월 검색수 ÷ 검색 API 블로그 문서 수로 황금 키워드 선별 + 연관 키워드 상위 (참고: 사용자가 준 노션 가이드의 키워드 선정 방식). 시크릿 5개 필요, 없으면 자동완성만

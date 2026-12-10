@@ -110,6 +110,7 @@ spec 형식은 `make_cards.py` 상단 주석 참고. `"out": "posts/img_<슬러�
 1. 주제에 맞는 **영어** 검색어 2개를 정한다 (예: 대출 → "couple apartment", "calculator"; 상견례 → "family dinner", "wedding couple"; 육아 → "newborn baby", "mother baby").
 2. `python stock_photo.py <슬러그> "검색어"` → 후보가 `posts/img_<슬러그>/cand/N.jpg`로 저장된다. **후보를 Read로 직접 보고** 고른다.
    - 고르는 기준: 글 주제와 바로 연결되는 장면, 밝고 깨끗한 톤, 글자·로고·워터마크 없음, 얼굴이 크게 나온 특정 인물 사진은 피한다(손·뒷모습·사물 위주가 좋다).
+   - **연관성 최우선**: 글의 큰 주제(아기·결혼)가 아니라 **그 문단이 말하는 구체적인 물건·행동**을 찍은 사진을 고른다. 예: 첫만남이용권(바우처 카드) → 카드 결제하는 손 / 사용처 → 아기 옷·용품, 대출 → 계산기·서류·집, 청약 → 아파트, 신혼여행 준비물 → 캐리어·여권. 주제와 '분위기만' 비슷한 사진(아기 발, 풍경 등)은 고르지 않는다. 검색어도 그 물건·행동으로 정한다 ("baby"보다 "credit card payment", "baby clothes").
    - 맞는 게 없으면 다른 검색어로 다시. 2번 해도 없으면 그 자리는 사진 없이 진행.
 3. `python stock_photo.py <슬러그> --pick N` → 출력된 `<!--IMG: ...photo_K.jpg-->` 줄을 본문에 넣는다. 두 번째 사진은 다른 검색어로 1~3을 반복.
 4. `python stock_photo.py <슬러그> --credit` 출력 줄을 기준일 줄 바로 위에 `<p><span style="color:#999999">출력 줄</span></p>`로 넣는다.

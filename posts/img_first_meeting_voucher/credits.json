@@ -1,16 +1,29 @@
 [
  {
   "file": "photo_1.jpg",
-  "source": "rawpixel",
-  "title": "Free credit card image",
-  "license": "CC0",
-  "url": "https://www.rawpixel.com/image/5913338/image-public-domain-hand-person"
+  "source": "stocksnap",
+  "title": "Pills Medicine",
+  "creator": "Freestocks.org",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://stocksnap.io/photo/pills-medicine-S5WGVL18A9"
  },
  {
   "file": "photo_2.jpg",
+  "source": "rawpixel",
+  "title": "Shopping trolleys red wall",
+  "creator": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://www.rawpixel.com/image/4021587/photo-image-background-shopping"
+ },
+ {
+  "file": "photo_3.jpg",
   "source": "stocksnap",
   "title": "Baby Clothes",
-  "license": "CC0",
+  "creator": "Matt Bango",
+  "license": "cc0",
+  "license_version": "1.0",
   "url": "https://stocksnap.io/photo/baby-clothes-Q2NLOOVQBU"
  }
 ]

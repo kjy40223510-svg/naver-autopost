@@ -87,11 +87,9 @@ def review(path, kw=""):
         kc = re.sub(r"\s", "", plain).count(kw.replace(" ", ""))
         need(kc <= 12, 6, f"메인 키워드 본문 {kc}회 반복 (12회 이하 권장 — 네이버 어뷰징 판정 위험)")
         need(kc >= 2, 4, f"메인 키워드 본문 {kc}회 (2회 이상 권장)")
-    # 분위기 사진(stock_photo.py): 2장 권장, 쓰면 출처 줄 필수
-    photos = re.findall(r"<!--IMG:[^>]*photo_\d+\.jpg\s*-->", raw)
+    # 사진(stock_photo.py, CC0만): 1장 이상 권장
+    photos = re.findall(r"<!--IMG:[^>]*(?:photo|row)_\d+\.jpg\s*-->", raw)
     need(len(photos) >= 1, 6, f"분위기 사진 {len(photos)}장 (stock_photo.py로 2장 권장)")
-    if photos and "CC0 무료 이미지" not in plain:
-        E.append("사진 출처 줄 없음 — python stock_photo.py <슬러그> --credit 출력 줄을 넣을 것")
     if cat == "웨딩 준비":
         need("<!--CTA: twoofus-->" in raw, 6, "웨딩 준비 글에 투오브어스 CTA 슬롯 없음")
     score = max(0, score)

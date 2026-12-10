@@ -2,15 +2,28 @@
  {
   "file": "photo_1.jpg",
   "source": "stocksnap",
-  "title": "Still Items",
-  "license": "CC0",
-  "url": "https://stocksnap.io/photo/still-items-FLI26W5VXU"
+  "title": "Passport Table",
+  "creator": "Kristin Hardwick",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://stocksnap.io/photo/passport-table-VZTYVVUYZB"
  },
  {
   "file": "photo_2.jpg",
-  "source": "stocksnap",
-  "title": "Camera Essentials",
-  "license": "CC0",
-  "url": "https://stocksnap.io/photo/camera-essentials-8HSPEESDXL"
+  "source": "rawpixel",
+  "title": "Free US dollar banknotes image",
+  "creator": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://www.rawpixel.com/image/5923378/photo-image-public-domain-money-free"
+ },
+ {
+  "file": "photo_3.jpg",
+  "source": "rawpixel",
+  "title": null,
+  "creator": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://www.rawpixel.com/image/5958236/free-public-domain-cc0-photo"
  }
 ]

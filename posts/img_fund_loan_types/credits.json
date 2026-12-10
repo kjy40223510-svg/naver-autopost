@@ -1,16 +1,29 @@
 [
  {
   "file": "photo_1.jpg",
-  "source": "stocksnap",
-  "title": "Apartment Bed",
-  "license": "CC0",
-  "url": "https://stocksnap.io/photo/apartment-bed-EGXWIV409M"
+  "source": "rawpixel",
+  "title": "Free hand holding pen signing",
+  "creator": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://www.rawpixel.com/image/5903963/photo-image-background-public-domain-hand"
  },
  {
   "file": "photo_2.jpg",
-  "source": "stocksnap",
-  "title": "Calculator Calendar",
-  "license": "CC0",
-  "url": "https://stocksnap.io/photo/calculator-calendar-RFVHCUGML3"
+  "source": "rawpixel",
+  "title": "House Keys",
+  "creator": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://www.rawpixel.com/image/5969541/house-keys"
+ },
+ {
+  "file": "photo_3.jpg",
+  "source": "wikimedia",
+  "title": "Durham Central Park Apartment Construction, Durham, NC (49139691308)",
+  "creator": "Warren LeMay from Covington, KY, United States",
+  "license": "cc0",
+  "license_version": "1.0",
+  "url": "https://commons.wikimedia.org/w/index.php?curid=84516843"
  }
 ]

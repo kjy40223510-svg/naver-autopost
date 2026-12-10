@@ -54,7 +54,7 @@ else:
     prompt = (f"Read daily_prompt.md in the current folder and follow it exactly to write and post one blog post. "
               f"Mode: {mode}. Daily limit today: {limit} posts. Ignore any DRY_RUN environment variable; use this mode. "
               f"{RULES}Write your final summary in Korean.")
-scripts = ["make_cards.py", "post.py", "count_chars.py", "keywords.py", "keyword_score.py", "scripts/review_post.py", "scripts/analyze_blog_bench.py"]
+scripts = ["make_cards.py", "stock_photo.py", "post.py", "count_chars.py", "keywords.py", "keyword_score.py", "scripts/review_post.py", "scripts/analyze_blog_bench.py"]
 allowed = ",".join(["WebSearch", "WebFetch", "Read", "Write", "Edit", "Glob", "Grep"] +
                    [f"Bash({py} {s}:*)" for s in scripts for py in ("python", "python3")])
 print("start claude:", mode, flush=True)

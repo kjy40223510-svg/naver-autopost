@@ -1,0 +1,15 @@
+{"file": "posts/20261211_1345_parent_pay_end.html", "keyword": "2027 부모급여 폐지",
+ "keyword_score": "2027 부모급여 폐지 월 360, 황금, 광고경쟁 낮음",
+ "title_candidates": [
+  {"id": "A", "title": "2027 부모급여 폐지, 2026년생·1월 출생아는 어떻게 될까", "why": "검색어 맨 앞, 질문형, 출생 시점 구체화"},
+  {"id": "B", "title": "부모급여 폐지 총정리, 아이맞이지원금으로 바뀌는 점", "why": "검색어가 뒤로 밀리고 총정리 반복"},
+  {"id": "C", "title": "2027 부모급여 폐지 vs 통합, 뭐가 다를까", "why": "비교형이나 대상 독자 불명확"}],
+ "intro_candidates": [
+  {"id": "A", "text": "폐지라는 말에 걱정되셨죠? 출생 시점별로 정리했어요", "why": "공감+약속"},
+  {"id": "B", "text": "부모급여는 통합 개편, 2026년생은 기존 대상", "why": "결론 직접 제시"},
+  {"id": "C", "text": "2027년 달라지는 출산 지원 요약", "why": "일반적"}],
+ "selected": {"title": "A", "intro": "B", "reason": "검색어 선두 배치와 결론 요약 박스"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 23, "practical_trust": 22, "readability_dwell": 22, "follow_monetize": 22}, "total": 89, "lint_score": 77, "fixes": ["분량 보강", "17px 중요 문구 추가", "사진 1장 추가", "굵게 축소"], "action": "rewrite"},
+  {"round": 2, "scores": {"search_intent": 23, "practical_trust": 22, "readability_dwell": 23, "follow_monetize": 22}, "total": 90, "lint_score": 97, "fixes": [], "action": "accept"}],
+ "final_total": 90, "lint_pass": true}

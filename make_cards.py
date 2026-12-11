@@ -21,7 +21,8 @@ else:  # 리눅스(GitHub Actions): fonts-nanum
     F, FB = "/usr/share/fonts/truetype/nanum/NanumGothic.ttf", "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf"
 CREAM, NAVY, SAGE, PINK, GRAY, MUST = "#FBF7F2", "#2E3A59", "#7FA28B", "#E8A0A8", "#6B6B6B", "#E3B04B"
 THEME = {"지원금 정책": SAGE, "신혼집 청약": NAVY, "혼수 가전 비교": PINK, "맞벌이 시간 절약": MUST,
-         "출산·육아 지원금": "#6FA8C7", "신혼부부 대출": "#8E7CB8", "웨딩 준비": PINK}
+         "출산·육아 지원금": "#6FA8C7", "신혼부부 대출": "#8E7CB8", "웨딩 준비": PINK,
+         "신혼여행": "#4FA3A5", "결혼 비용·예산": "#D9A05B", "세금·연말정산": "#5B7DB1", "신혼집 꾸미기": "#B5838D"}
 ACCENT = PINK
 W = H = 1080
 BRAND = "두리살림 연구소"

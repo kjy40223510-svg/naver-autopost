@@ -1,0 +1,14 @@
+{"file": "posts/20261211_0900_intro_video.html", "keyword": "식전영상",
+ "keyword_score": "식전영상 월 23,800 / 양호 (점수 357); 식전영상 셀프제작 490",
+ "title_candidates": [
+  {"id": "A", "title": "식전영상 셀프제작 방법, 사진 수·길이·파일 규격 정리", "why": "검색어가 맨 앞, 의도 보조어 명확, 과장 없음"},
+  {"id": "B", "title": "식전영상 직접 만들어도 될까? 업체 vs 셀프 비교", "why": "질문형이나 핵심 정보(규격) 노출 약함"},
+  {"id": "C", "title": "식전영상 3가지 확인사항, 만들기 전에 꼭 보세요", "why": "숫자형이나 구체성 부족"}],
+ "intro_candidates": [
+  {"id": "A", "text": "식전영상 업체냐 셀프냐 고민 공감 + 요약 3줄", "why": "검색어 포함, 공감 질문"},
+  {"id": "B", "text": "하객 입장 시간에 틀어 주는 영상 설명부터", "why": "정보 지연"},
+  {"id": "C", "text": "규격 실수 사례부터 시작", "why": "부정적 톤"}],
+ "selected": {"title": "A", "intro": "A", "reason": "검색어 선두 배치와 요약 박스로 의도 충족"},
+ "rounds": [{"round": 1, "scores": {"search_intent": 22, "practical_trust": 22, "readability_dwell": 23, "follow_monetize": 22},
+             "total": 89, "lint_score": 100, "fixes": ["분량 보강", "구성 섹션 추가", "사진 1장 추가"], "action": "accept"}],
+ "final_total": 89, "lint_pass": true}

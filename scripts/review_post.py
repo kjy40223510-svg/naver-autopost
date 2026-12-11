@@ -60,25 +60,33 @@ def review(path, kw=""):
     need(28 <= m["title_len"] <= 42, 6, f"제목 {m['title_len']}자 (권장 28~42)")
     need(m["kw_pos"] == 0 if kw else True, 6, f"제목이 메인 키워드 '{kw}'로 시작하지 않음")
     need(bool(m["kw_in_first5"]), 6, "첫 5줄에 메인 키워드 없음")
-    need(raw.find("<blockquote") != -1 and raw.find("<blockquote") < len(raw) * 0.3, 6, "초반 요약 인용구 박스 없음")
-    need(1700 <= m["chars_no_space"] <= 2600, 10, f"본문 {m['chars_no_space']}자 (권장 1,700~2,600)")
+    need(1000 <= m["chars_no_space"] <= 2600, 10, f"본문 {m['chars_no_space']}자 (권장 1,000~2,600)")
     need(m["avg_para_len"] <= 60, 6, f"문단 평균 {m['avg_para_len']}자 (권장 60자 이하)")
-    need(m["images"] >= 4, 6, f"이미지 {m['images']}장 (권장 4장 이상)")
-    need(m["quotes"] >= 2, 4, f"인용구 {m['quotes']}개 (권장 2개 이상)")
-    need(m["heads"] >= 4, 6, f"소제목 {m['heads']}개 (권장 4개 이상)")
-    need(m["bold"] >= 8, 4, f"굵게 {m['bold']}곳 (권장 8곳 이상)")
-    need(1 <= m["highlight"] <= 2, 4, f"형광펜 {m['highlight']}곳 (글 전체 1~2곳 — 덕지덕지 금지)")
+    need(2 <= m["images"] <= 5, 6, f"이미지 {m['images']}장 (권장 2~5장 — 카드 4장 고정 틀 금지)")
+    need(m["quotes"] <= 2, 3, f"인용구 {m['quotes']}개 (2개 이하)")
+    need(2 <= m["heads"] <= 6, 6, f"소제목 {m['heads']}개 (권장 2~6)")
+    need(m["bold"] >= 4, 3, f"굵게 {m['bold']}곳 (권장 4곳 이상)")
+    need(m["highlight"] <= 2, 4, f"형광펜 {m['highlight']}곳 (글 전체 2곳 이하 — 덕지덕지 금지)")
     keys = re.findall(r'font-size:\s*24px[^>]*>\s*<u>(.*?)</u>', raw, re.S)
-    need(2 <= len(keys) <= 3, 4, f"중요 문구(밑줄+24px) {len(keys)}곳 (권장 2~3)")
+    need(len(keys) <= 3, 4, f"중요 문구(밑줄+24px) {len(keys)}곳 (3곳 이하)")
     long_keys = [k for k in keys if len(re.sub(r"<[^>]+>", "", k)) > 22]
     need(not long_keys, 4, f"중요 문구가 너무 김 {len(long_keys)}곳 (20자 안팎 짧은 구절만)")
     need("font-size:17px" not in raw, 4, "17px 사용 (네이버에서 16으로 바뀌어 본문 19보다 작아짐 → 24px)")
     need(m["bold"] <= 30, 3, f"굵게 {m['bold']}곳 (30곳 이하 — 강조 과다)")
-    need(m["list_lines"] >= 6, 4, f"목록 줄 {m['list_lines']} (권장 6 이상)")
-    need(m["stickers"] <= 3, 4, f"스티커 {m['stickers']}개 (최대 3)")
-    need(m["links"] >= 2, 6, "함께 보면 좋은 글 링크 2개 미만")
+    need(m["stickers"] <= 2, 4, f"스티커 {m['stickers']}개 (최대 2)")
+    need(m["links"] >= 1, 4, "함께 보면 좋은 글 링크 없음")
     need("<!--CTA: neighbor-->" in raw or "이웃 추가" in plain, 6, "이웃 추가 유도 없음")
-    need("정리하면" in plain, 4, "'정리하면' 결론 문단 없음")
+    # 양산형 틀 반복 감점 (2026-12-11: 12/7 이후 글 전부 검색 미노출)
+    fmt = meta("FORMAT")
+    need(bool(fmt), 6, "<!--FORMAT: QA|CHECK|VS|CASE|NEWS--> 없음 (daily_prompt 3-0절)")
+    prev = sorted(q for q in (ROOT / "posts").glob("2026*.html") if q.resolve() != Path(path).resolve())[-3:]
+    prev_raw = [q.read_text(encoding="utf-8") for q in prev]
+    if fmt:
+        need(all(f"<!--FORMAT: {fmt}-->" not in r for r in prev_raw[-2:]), 6, f"형식 {fmt}가 직전 2개 글과 같음 — 다른 형식으로")
+    first = re.sub(r"<[^>]+>", "", next((l for l in body.splitlines() if l.strip().startswith("<p>")), "")).strip()[:15]
+    same_open = sum(bool(first) and first in re.sub(r"<[^>]+>", "", r) for r in prev_raw)
+    need(same_open == 0, 5, f"첫 문장 '{first}'이 최근 글과 같음 — 도입을 다르게")
+    need("결론부터 말씀드리면" not in plain or not any("결론부터 말씀드리면" in r for r in prev_raw[-2:]), 4, "'결론부터 말씀드리면' 연속 사용")
     # 제목 패턴 반복(유사문서 판정 위험): 최근 5개 발행 글에 '총정리/한눈에 정리'가 2번 이상이면 감점
     try:
         import csv as _csv
@@ -95,7 +103,7 @@ def review(path, kw=""):
         need(kc >= 2, 4, f"메인 키워드 본문 {kc}회 (2회 이상 권장)")
     # 사진(stock_photo.py, CC0만): 1장 이상 권장
     photos = re.findall(r"<!--IMG:[^>]*(?:photo|row)_\d+\.jpg\s*-->", raw)
-    need(len(photos) >= 1, 6, f"분위기 사진 {len(photos)}장 (stock_photo.py로 2장 권장)")
+    need(len(photos) >= 1 or "notes/" in raw, 4, f"내용 맞춤 사진 {len(photos)}장 (stock_photo.py로 2장 권장)")
     if cat == "웨딩 준비":
         need("<!--CTA: twoofus-->" in raw, 6, "웨딩 준비 글에 투오브어스 CTA 슬롯 없음")
     score = max(0, score)

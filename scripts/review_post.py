@@ -68,8 +68,11 @@ def review(path, kw=""):
     need(m["heads"] >= 4, 6, f"소제목 {m['heads']}개 (권장 4개 이상)")
     need(m["bold"] >= 8, 4, f"굵게 {m['bold']}곳 (권장 8곳 이상)")
     need(1 <= m["highlight"] <= 2, 4, f"형광펜 {m['highlight']}곳 (글 전체 1~2곳 — 덕지덕지 금지)")
-    key = len(re.findall(r'font-size:\s*17px[^>]*>\s*<u>', raw))
-    need(2 <= key <= 4, 4, f"중요 문구(밑줄+17px) {key}곳 (권장 2~4)")
+    keys = re.findall(r'font-size:\s*24px[^>]*>\s*<u>(.*?)</u>', raw, re.S)
+    need(2 <= len(keys) <= 3, 4, f"중요 문구(밑줄+24px) {len(keys)}곳 (권장 2~3)")
+    long_keys = [k for k in keys if len(re.sub(r"<[^>]+>", "", k)) > 22]
+    need(not long_keys, 4, f"중요 문구가 너무 김 {len(long_keys)}곳 (20자 안팎 짧은 구절만)")
+    need("font-size:17px" not in raw, 4, "17px 사용 (네이버에서 16으로 바뀌어 본문 19보다 작아짐 → 24px)")
     need(m["bold"] <= 30, 3, f"굵게 {m['bold']}곳 (30곳 이하 — 강조 과다)")
     need(m["list_lines"] >= 6, 4, f"목록 줄 {m['list_lines']} (권장 6 이상)")
     need(m["stickers"] <= 3, 4, f"스티커 {m['stickers']}개 (최대 3)")

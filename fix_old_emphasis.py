@@ -1,5 +1,5 @@
 """이미 발행된 글의 형광펜 정리 (하루 N개씩 천천히 — 네이버 보안 로그아웃 방지).
-log.csv의 PUBLISHED 글 중 원고에 형광펜이 2곳 이상 남은 글을 오래된 순으로 N개 골라
+log.csv의 PUBLISHED 글 중 원고에 형광펜이 2곳 이상 남았거나 예전 17px 중요 문구가 있는 글을 오래된 순으로 N개 골라
 tidy_emphasis로 정리 → post.py --update 로 교체. 글 사이 간격 GAP_MIN분.
 사용: python fix_old_emphasis.py [--n 2] [--gap 30] [--dry]"""
 import csv, re, subprocess, sys, time
@@ -24,7 +24,8 @@ for r in csv.DictReader((BASE / "posts" / "log.csv").open(encoding="utf-8-sig"))
     f = files.get(r["title"])
     if r["status"] != "PUBLISHED" or not no.isdigit() or no in SKIP or not f or f.name.startswith("_"):
         continue
-    if len(HL.findall(f.read_text(encoding="utf-8"))) >= 2:
+    t = f.read_text(encoding="utf-8")
+    if len(HL.findall(t)) >= 2 or "font-size:17px" in t:
         todo.append((no, f))
 print(f"남은 글 {len(todo)}개, 이번에 {min(N, len(todo))}개", flush=True)
 

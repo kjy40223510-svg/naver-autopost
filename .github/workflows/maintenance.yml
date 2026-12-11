@@ -30,8 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/setup-node@v4
-        if: env.TASK == 'refresh'
+        if: env.TASK == 'refresh' || env.TASK == 'report'
         with: { node-version: "20" }
+      - name: Install claude (report)
+        if: env.TASK == 'report'
+        run: npm install -g @anthropic-ai/claude-code
       - name: Install
         if: env.TASK != 'report'
         run: |
@@ -52,10 +55,22 @@ jobs:
       - name: Stats
         if: env.TASK == 'stats'
         run: xvfb-run -a python stats.py
-      - name: Weekly report issue
+      - name: Search exposure check + insights
+        if: always() && env.TASK == 'stats'
+        run: |
+          python index_check.py || true
+          python insights.py
+      - name: Weekly strategy review (Claude)
         if: env.TASK == 'report'
         run: |
+          python insights.py
+          claude -p "$(cat weekly_review.md)" --allowedTools "Read,Glob,Grep,Write(stats/strategy.md),Edit(stats/strategy.md)" || true
+          python insights.py
+      - name: Weekly report issue
+        if: always() && env.TASK == 'report'
+        run: |
           python report.py > report.md
+          printf '\n\n---\n' >> report.md; cat stats/insights.md >> report.md
           gh issue create --title "📊 주간 리포트 $(date +%Y-%m-%d)" --body-file report.md
       - name: Refresh old posts
         if: env.TASK == 'refresh'

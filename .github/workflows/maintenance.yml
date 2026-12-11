@@ -41,7 +41,14 @@ jobs:
           if [ "$TASK" = refresh ]; then npm install -g @anthropic-ai/claude-code; fi
       - name: Naver cookies
         if: env.TASK != 'report'
-        run: echo "${{ secrets.NAVER_AUTH_STATE }}" | base64 -d > auth_state.json
+        env:
+          AUTH_STATE: ${{ secrets.NAVER_AUTH_STATE }}
+        run: |
+          # 시크릿이 JSON 원문이든 base64든 둘 다 받는다
+          printf '%s' "$AUTH_STATE" > _auth.txt
+          if head -c1 _auth.txt | grep -q '{'; then mv _auth.txt auth_state.json
+          else base64 -d _auth.txt > auth_state.json; rm -f _auth.txt; fi
+          python -c "import json;d=json.load(open('auth_state.json',encoding='utf-8'));print('AUTH_STATE_OK cookies=',len(d.get('cookies',[])))"
       - name: Stats
         if: env.TASK == 'stats'
         run: xvfb-run -a python stats.py

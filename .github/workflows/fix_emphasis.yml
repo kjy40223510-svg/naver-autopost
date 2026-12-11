@@ -1,0 +1,56 @@
+name: fix-old-emphasis
+# 이미 발행된 글의 형광펜 정리. 사용자가 요청할 때만 수동 실행 (예약 실행 없음).
+# 한 번에 2개, 글 사이 30분 간격 (네이버 보안 로그아웃 방지)
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "이번에 고칠 글 수 (최대 2 권장)"
+        default: "2"
+permissions:
+  contents: write
+concurrency:
+  group: naver-blog-post        # 발행 작업과 겹치지 않게 같은 줄에 세움
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Seoul
+      PYTHONIOENCODING: utf-8
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-nanum fonts-noto-color-emoji xvfb
+          pip install -q playwright pillow
+          python -m playwright install --with-deps chromium
+      - name: Naver cookies
+        env:
+          AUTH_STATE: ${{ secrets.NAVER_AUTH_STATE }}
+        run: |
+          printf '%s' "$AUTH_STATE" > _auth.txt
+          if head -c1 _auth.txt | grep -q '{'; then mv _auth.txt auth_state.json
+          else base64 -d _auth.txt > auth_state.json; rm -f _auth.txt; fi
+      - name: Tidy emphasis on old posts
+        run: xvfb-run -a python fix_old_emphasis.py --n ${{ inputs.n }} --gap 30
+      - name: Save posts back to repo
+        if: always()
+        run: |
+          rm -f auth_state.json
+          git config user.name "naver-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add posts
+          git diff --cached --quiet || (git commit -m "tidy emphasis: $(date '+%Y-%m-%d %H:%M')" && git pull --rebase && git push)
+      - name: Upload debug
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-fix-${{ github.run_id }}
+          path: debug/
+          if-no-files-found: ignore
+          retention-days: 7

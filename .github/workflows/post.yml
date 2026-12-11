@@ -1,9 +1,8 @@
 name: naver-blog-post
 on:
   schedule:
-    - cron: "0 23 * * *"        # 08:00 KST
-    - cron: "0 4,11 * * *"      # 13:00, 20:00 KST
-    - cron: "0 13 * * *"        # 22:00 KST 보충 회차 (빠진 회차가 있을 때만 발행, 한도 채웠으면 skip)
+    - cron: "0 10 * * *"        # 19:00 KST 하루 1편 (2026-12-11: 3편→1편, 검색 미노출 대응)
+    - cron: "0 13 * * *"        # 22:00 KST 보충 회차 (19시가 실패했을 때만 발행, 한도 채웠으면 skip)
   workflow_dispatch:
     inputs:
       dry:

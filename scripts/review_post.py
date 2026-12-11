@@ -67,7 +67,7 @@ def review(path, kw=""):
     need(m["quotes"] >= 2, 4, f"인용구 {m['quotes']}개 (권장 2개 이상)")
     need(m["heads"] >= 4, 6, f"소제목 {m['heads']}개 (권장 4개 이상)")
     need(m["bold"] >= 12, 4, f"굵게 {m['bold']}곳 (권장 12곳 이상)")
-    need(3 <= m["highlight"] <= 6, 4, f"형광펜 {m['highlight']}곳 (권장 3~6)")
+    need(m["highlight"] == 0, 4, f"형광펜 {m['highlight']}곳 (쓰지 않기 — 사용자 피드백)")
     need(m["list_lines"] >= 6, 4, f"목록 줄 {m['list_lines']} (권장 6 이상)")
     need(m["stickers"] <= 3, 4, f"스티커 {m['stickers']}개 (최대 3)")
     need(m["links"] >= 2, 6, "함께 보면 좋은 글 링크 2개 미만")

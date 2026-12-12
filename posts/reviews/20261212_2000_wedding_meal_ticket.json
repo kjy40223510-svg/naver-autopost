@@ -1,0 +1,13 @@
+{"file": "posts/20261212_2000_wedding_meal_ticket.html", "keyword": "결혼식 식권",
+ "title_candidates": [
+  {"id": "A", "title": "결혼식 식권 남으면 환불될까? 보증인원·각보증 확인할 것", "why": "검색어 맨 앞, 질문형, 과장 없음"},
+  {"id": "B", "title": "결혼식 식권 총정리, 최소보증인원부터 환불까지", "why": "총정리 반복 위험"},
+  {"id": "C", "title": "결혼식 식권 도장 찍는 이유와 개수 세는 법", "why": "출처 확인 불가 내용 포함 위험"}],
+ "intro_candidates": [
+  {"id": "A", "text": "하객이 적게 와도 남은 결혼식 식권을 돌려받을 수 있을까요? 소비자원 조사로 정리합니다.", "why": "질문으로 시작, 검색어 포함"},
+  {"id": "B", "text": "안녕하세요~ 웨딩마스타입니다. 오늘은 식권 이야기예요.", "why": "템플릿 느낌"},
+  {"id": "C", "text": "11월 20일 소비자원 발표에서 식권 정산 문제가 지적됐어요.", "why": "뉴스 한 줄 시작"}],
+ "selected": {"title": "A", "intro": "A", "reason": "질문형, 검색어 선두, 출처 확인된 사실만 사용"},
+ "rounds": [{"round": 1, "scores": {"search_intent": 22, "practical_trust": 23, "readability_dwell": 22, "follow_monetize": 21},
+             "total": 88, "lint_score": 100, "fixes": [], "action": "accept"}],
+ "final_total": 88, "lint_pass": true}

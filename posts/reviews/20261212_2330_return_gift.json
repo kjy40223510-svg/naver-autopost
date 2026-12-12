@@ -1,0 +1,15 @@
+{"file": "posts/20261212_2330_return_gift.html", "keyword": "결혼답례품",
+ "keyword_score": {"keyword": "결혼답례품", "monthly": 15390, "score": 230.8, "grade": "양호"},
+ "title_candidates": [
+  {"id": "A", "title": "결혼답례품 고르는 기준, 하객 상황별로 나눠 보면 쉬워요", "why": "검색어 맨 앞, 상황별 구조 암시, 과장 없음"},
+  {"id": "B", "title": "결혼답례품 총정리, 종류부터 예산까지", "why": "총정리 반복 위험"},
+  {"id": "C", "title": "결혼답례품 뭐가 좋을까? 3가지 상황", "why": "질문형이지만 정보 약함"}],
+ "intro_candidates": [
+  {"id": "A", "text": "결혼답례품에서 멈춰 계신가요? 하객이 어떤 분인지부터 나눠 보세요.", "why": "독자 상황 질문, 검색어 포함"},
+  {"id": "B", "text": "답례품 종류가 너무 많아요.", "why": "검색어 없음"},
+  {"id": "C", "text": "결혼 준비 마지막 단계, 답례품.", "why": "밋밋함"}],
+ "selected": {"title": "A", "intro": "A", "reason": "검색어 선두 배치와 CASE 형식에 맞는 도입"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 19, "practical_trust": 18, "readability_dwell": 16, "follow_monetize": 14}, "total": 67, "lint_score": 76, "fixes": ["분량 보강", "사진 row 추가", "키워드 반복 추가"], "action": "rewrite"},
+  {"round": 2, "scores": {"search_intent": 22, "practical_trust": 21, "readability_dwell": 22, "follow_monetize": 20}, "total": 85, "lint_score": 100, "fixes": [], "action": "accept"}],
+ "final_total": 85, "lint_pass": true}

@@ -59,6 +59,7 @@ jobs:
       - name: Search exposure check + insights
         if: always() && env.TASK == 'stats'
         run: |
+          python resolve_scheduled.py || true
           python index_check.py || true
           python insights.py
       - name: Weekly strategy review (Claude)

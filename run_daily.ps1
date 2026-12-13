@@ -1,5 +1,5 @@
 ﻿# PC 예약 실행 (2026-12-13~: 네이버 로그인이 필요한 작업은 PC에서만 — 서버와 쿠키를 같이 쓰면 네이버가 세션을 끊음)
-#   기본      : 하루 1편 작성·발행 (run_ci.py가 한도·60분 간격 확인) → 저장소에 기록
+#   기본      : ① 오늘~4일 뒤 빈 날을 네이버 예약 발행(19:00)으로 채움(한 번에 최대 2편) ② 오늘 몫이 비었으면 즉시 발행 → 저장소에 기록
 #   -Stats    : 통계 수집(stats.py) + 성과 요약(insights.md) → 저장소에 기록 (검색 노출 점검은 서버가 23:50에)
 #   -Dry      : 임시저장까지만
 param([switch]$Dry, [switch]$Stats)
@@ -31,6 +31,15 @@ try {
         Invoke-Logged python @("insights.py") | Out-Null
         $msg = "stats (PC): $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
     } else {
+        if (-not $Dry) {
+            # 1) 앞으로 며칠은 네이버 '예약 발행'으로 채움 → PC가 꺼져 있어도 매일 19:00 발행
+            Write-Log "ahead"
+            $rc = Invoke-Logged python @("run_ci.py", "--ahead", "4")
+            Write-Log "ahead exit $rc"
+            Invoke-Logged git @("add", "posts") | Out-Null
+            Invoke-Logged git @("commit", "-q", "-m", "schedule (PC): $(Get-Date -Format 'yyyy-MM-dd HH:mm')") | Out-Null
+        }
+        # 2) 오늘 몫이 비어 있고 19시가 지났으면 바로 발행 (예약·발행돼 있으면 DAILY_LIMIT으로 건너뜀)
         $a = @("run_ci.py"); if ($Dry) { $a += "--dry" }
         Write-Log "post $($a -join ' ')"
         $rc = Invoke-Logged python $a

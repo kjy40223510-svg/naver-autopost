@@ -2,6 +2,7 @@
 사용: python post.py posts/파일.html            (입력 후 임시저장만)
       python post.py posts/파일.html --publish  (발행)
       python post.py posts/파일.html --update 글번호 --publish  (기존 글 내용 통째 교체 후 재발행)
+      python post.py posts/파일.html --publish --schedule "2026-12-15 19:00"  (네이버 예약 발행: PC가 꺼져 있어도 그 시간에 네이버가 발행)
 결과: 마지막 줄에 PUBLISHED <url> 또는 SAVED 출력. 실패 시 exit code != 0."""
 import os, re, sys, time, random
 from pathlib import Path
@@ -11,6 +12,12 @@ from common import launch, ensure_login, BLOG_ID, BASE
 src = Path(sys.argv[1])
 PUBLISH = "--publish" in sys.argv
 UPDATE = sys.argv[sys.argv.index("--update") + 1] if "--update" in sys.argv else None
+SCHED = sys.argv[sys.argv.index("--schedule") + 1] if "--schedule" in sys.argv else None
+if SCHED:
+    from datetime import datetime as _dt, timedelta as _td
+    SCHED_DT = _dt.strptime(SCHED, "%Y-%m-%d %H:%M")
+    if SCHED_DT < _dt.now() + _td(minutes=15):
+        raise SystemExit(f"SCHEDULE_TOO_SOON {SCHED}")
 raw = src.read_text(encoding="utf-8")
 meta = lambda k: (re.search(rf"<!--{k}:\s*(.*?)-->", raw) or [None, ""])[1].strip()
 title, category = meta("TITLE"), meta("CATEGORY")
@@ -297,7 +304,29 @@ with sync_playwright() as p:
                 print("NOTICE_ON", box.is_checked() if box and box.count() else "?", flush=True)
         if os.environ.get("DEBUG_SHOT") == "1":
             page.screenshot(path=str(D / "publish_layer.png"))
+        if SCHED and not UPDATE:
+            d = SCHED_DT
+            fr.locator("[class*=layer_publish]").first.get_by_text("예약", exact=True).first.click(); pause()
+            fr.locator("input[class*=input_date]").first.click(); pause()
+            cal = fr.locator(".ui-datepicker").first
+            for _ in range(3):
+                y = int(cal.locator(".ui-datepicker-year").inner_text().strip())
+                mo = int(cal.locator(".ui-datepicker-month").inner_text().strip().rstrip("월"))
+                if (y, mo) == (d.year, d.month): break
+                cal.locator(".ui-datepicker-next").click(); pause()
+            cal.locator("td:not(.ui-state-disabled) button").filter(has_text=re.compile(rf"^{d.day}$")).first.click(); pause()
+            fr.locator("select[class*=hour_option]").first.select_option(f"{d.hour:02d}"); pause(0.5, 0.8)
+            fr.locator("select[class*=minute_option]").first.select_option(f"{d.minute // 10 * 10:02d}"); pause(0.5, 0.8)
+            got = (fr.locator("input[class*=input_date]").first.input_value(), fr.locator("select[class*=hour_option]").first.input_value(),
+                   fr.locator("select[class*=minute_option]").first.input_value())
+            want = (f"{d.year}. {d.month:02d}. {d.day:02d}", f"{d.hour:02d}", f"{d.minute // 10 * 10:02d}")
+            if got != want:
+                page.screenshot(path=str(D / "schedule_fail.png")); raise SystemExit(f"SCHEDULE_MISMATCH {got} != {want}")
+            print("SCHEDULE_SET", got, flush=True)
         fr.locator("button[class*=confirm_btn]").first.click(); pause(5, 6)
+        if SCHED and not UPDATE:
+            print(f"SCHEDULED {SCHED_DT:%Y-%m-%d %H:%M}", flush=True)
+            ctx.close(); sys.exit(0)
         # 발행된 글 번호: 글 목록에서 제목으로 찾기
         url = f"https://blog.naver.com/{BLOG_ID}/{UPDATE}" if UPDATE else None
         for _ in range(0 if url else 3):

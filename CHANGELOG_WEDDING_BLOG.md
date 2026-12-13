@@ -186,3 +186,10 @@
 - setup/oracle_setup.sh: 서버 1회 설치(xrdp는 127.0.0.1만, SSH 터널 접속), Playwright·Claude CLI·GitHub 셀프 호스티드 러너(label naver-kr).
 - .github/workflows/post_kr.yml: 수동 실행만(check/dry/post/stats). 러너 연결·로그인 확인 후 18:30 KST 예약 추가 예정. 1주 시험 후 PC 예약 종료 여부 결정.
 - 2026-12-13: 사용자 결정으로 오라클 서버 시험 취소 → setup/, post_kr.yml 삭제. 발행은 PC 예약(절전 깨우기)으로 유지. (NAVER_PROFILE 지원 코드는 무해해서 남김)
+
+## 2026-12-13 (13) PC 꺼져도 발행: 네이버 예약 발행
+- post.py --schedule "YYYY-MM-DD HH:MM": 발행 창에서 '예약' + 달력·시·분 설정, 검증 후 SCHEDULED 출력 (12/14 19:00 식권 글로 실검증).
+- run_ci.py --ahead 4: 오늘~4일 뒤 빈 날을 19:00 예약 발행으로 채움(1회 최대 2편, 편 사이 5분). 한도 계산에 SCHEDULED 포함.
+- daily_prompt: SCHEDULE 모드(log에 예약 날짜·SCHEDULED 기록, 시점 표현은 예약일 기준).
+- resolve_scheduled.py: RSS로 발행 확인 → log.csv PUBLISHED+URL (서버 23:50, 로그인 불필요).
+- run_daily.ps1: 예약 채우기 → 오늘 몫 비었으면 즉시 발행. 1900 작업에 '로그온 3분 후' 트리거 추가.

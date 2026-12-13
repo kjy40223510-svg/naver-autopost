@@ -4,7 +4,7 @@
 작업 폴더: 이 지침 파일이 있는 폴더(naver_autopost). 오늘 날짜와 현재 시각을 먼저 확인한다.
 
 ## 0. 중복·한도 확인
-- `posts/log.csv`를 읽는다. 오늘 날짜로 status=PUBLISHED인 줄이 실행 명령의 "Daily limit today" 개수(없으면 5) 이상이면 아무것도 하지 말고 "DAILY_LIMIT"만 출력하고 끝낸다.
+- `posts/log.csv`를 읽는다. 오늘 날짜(SCHEDULE 모드면 예약 날짜)로 status=PUBLISHED 또는 SCHEDULED인 줄이 실행 명령의 "Daily limit today" 개수(없으면 5) 이상이면 아무것도 하지 말고 "DAILY_LIMIT"만 출력하고 끝낸다.
 - 지금까지 쓴 제목·주제와 겹치지 않는 주제를 고른다.
 - **오늘 이미 발행한 글과 같은 카테고리는 피한다** (같은 날 같은 카테고리는 최대 1편). 제목 첫 단어·도입 문장·스티커 조합도 오늘 글들과 다르게 쓴다.
 
@@ -165,9 +165,10 @@ spec 형식은 `make_cards.py` 상단 주석 참고. `"out": "posts/img_<슬러�
 ## 6. 발행
 - Mode가 `OFFLINE_DRY_RUN`이면 post.py를 실행하지 않고 log.csv도 건드리지 않는다. 원고·카드·심사 기록까지만 하고 끝낸다.
 - Mode가 `DRY_RUN=1`이면 `python post.py <파일>` (임시저장만), 아니면 `python post.py <파일> --publish`.
+- Mode가 `SCHEDULE=YYYY-MM-DD HH:MM`이면 **네이버 예약 발행**: `python post.py <파일> --publish --schedule "YYYY-MM-DD HH:MM"`. 성공하면 마지막 줄이 `SCHEDULED ...`. log.csv에는 **날짜·시각을 예약 시각으로**, url은 비우고, status=`SCHEDULED`로 기록한다. 이 글은 그날 독자가 읽는 글이니 "오늘"·"이번 주" 같은 시점 표현은 예약 날짜 기준으로 쓴다. 0절의 '오늘 이미 발행한 글'은 예약 날짜 기준·직전 예약 글 포함으로 판단한다.
 - 출력 마지막 줄의 `PUBLISHED <url>` 또는 `SAVED`를 확인한다. `REVIEW_GATE`로 막히면 5단계로 돌아가 고친다. 그 외 실패는 한 번만 재시도하고, 그래도 실패하면 멈춘다.
 
 ## 7. 기록
 `posts/log.csv`에 한 줄 추가 (없으면 헤더 `date,time,category,title,url,status,sources` 먼저):
-`YYYY-MM-DD,HH:MM,카테고리,"제목",url,PUBLISHED|SAVED|FAILED,"출처URL1 | 출처URL2"`
+`YYYY-MM-DD,HH:MM,카테고리,"제목",url,PUBLISHED|SCHEDULED|SAVED|FAILED,"출처URL1 | 출처URL2"`
 마지막에 결과를 3줄로 요약 출력한다 (심사 점수 포함).

@@ -1,0 +1,58 @@
+name: naver-post-kr
+# 한국 오라클 서버(셀프 호스티드 러너 naver-kr)에서 발행 — 로그인은 그 서버에서 직접 한 것만 사용
+# 시험 기간: 18:30 KST 발행 (PC 19:00 예약은 git pull 후 DAILY_LIMIT으로 자동 건너뜀)
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "post | dry | stats | check"
+        default: "check"
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: naver-kr
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: [self-hosted, naver-kr]
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Seoul
+      PYTHONIOENCODING: utf-8
+      NAVER_PROFILE: /home/ubuntu/naver_profile
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      NAVER_AD_CUSTOMER_ID: ${{ secrets.NAVER_AD_CUSTOMER_ID }}
+      NAVER_AD_ACCESS_LICENSE: ${{ secrets.NAVER_AD_ACCESS_LICENSE }}
+      NAVER_AD_SECRET: ${{ secrets.NAVER_AD_SECRET }}
+      NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+      NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      TASK: ${{ github.event_name == 'workflow_dispatch' && inputs.task || 'post' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "$HOME/venv/bin" >> "$GITHUB_PATH"
+      - name: Run
+        run: |
+          set -o pipefail
+          case "$TASK" in
+            post)  xvfb-run -a python run_ci.py 2>&1 | tee run.log ;;
+            dry)   xvfb-run -a python run_ci.py --dry 2>&1 | tee run.log ;;
+            stats) xvfb-run -a python stats.py 2>&1 | tee run.log; python insights.py ;;
+            check) xvfb-run -a python diag_editor.py 2>&1 | tee run.log; grep -q "URL https://blog.naver.com" run.log ;;
+          esac
+      - name: Login alert (메일 알림)
+        if: failure()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if grep -qE "NEED_LOGIN|nidlogin" run.log 2>/dev/null; then
+            T="🔑 한국 서버 네이버 로그인 풀림"
+            [ -z "$(gh issue list --state open --search "$T in:title" --json number -q '.[].number')" ] && \
+              gh issue create --title "$T" --body "원격 데스크톱으로 서버 접속 → ~/네이버로그인.sh 실행 ([로그인 상태 유지] 체크). run ${{ github.run_id }}" || true
+          fi
+      - name: Save back
+        if: always() && env.TASK != 'check' && env.TASK != 'dry'
+        run: |
+          rm -f auth_state.json
+          git config user.name "naver-autopost-bot"; git config user.email "actions@users.noreply.github.com"
+          git add posts stats notes
+          git diff --cached --quiet || (git commit -m "$TASK (KR): $(date '+%Y-%m-%d %H:%M')" && git pull --rebase && git push)

@@ -1,11 +1,11 @@
 """브라우저를 띄워 사용자가 직접 네이버에 로그인하고, 로그인 상태를 profile/ 폴더와 auth_state.json에 저장한다.
 비밀번호는 스크립트가 다루지 않는다.
 '로그인 상태 유지'가 꺼져 있으면 쿠키가 세션 쿠키라 몇 시간 뒤 GitHub Actions에서 풀린다 → 경고하고 실패 코드로 끝낸다."""
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-PROFILE = Path(__file__).parent / "profile"
+PROFILE = Path(os.environ.get("NAVER_PROFILE") or Path(__file__).parent / "profile")
 ok = False
 with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(str(PROFILE), headless=False, locale="ko-KR",

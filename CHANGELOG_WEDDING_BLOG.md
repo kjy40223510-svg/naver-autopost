@@ -180,3 +180,8 @@
 - 글 주제가 '취미'로 발행되던 것 발견 → post.py가 '육아·결혼'으로 설정.
 - index_check.py: 본문 문장 검색으로 등록/누락 기록(stats/index_body.csv), insights에 등록률·경고 표시.
 - 통계: 누적 1,133 / 이웃 6 (12/13, PC 수집 재개).
+
+## 2026-12-13 (12) 한국 서버(오라클 무료) 시험 준비
+- common.py/login.py: NAVER_PROFILE 환경변수로 프로필 위치 지정, 이 경우 auth_state.json 쿠키 주입 안 함(그 서버에서 직접 로그인한 세션만 사용).
+- setup/oracle_setup.sh: 서버 1회 설치(xrdp는 127.0.0.1만, SSH 터널 접속), Playwright·Claude CLI·GitHub 셀프 호스티드 러너(label naver-kr).
+- .github/workflows/post_kr.yml: 수동 실행만(check/dry/post/stats). 러너 연결·로그인 확인 후 18:30 KST 예약 추가 예정. 1주 시험 후 PC 예약 종료 여부 결정.

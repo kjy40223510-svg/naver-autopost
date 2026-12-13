@@ -5,12 +5,15 @@ from pathlib import Path
 BASE = Path(__file__).parent
 BLOG_ID = "two-of-us-wedding"
 STATE = BASE / "auth_state.json"   # 쿠키 저장 파일 (외부 공유 금지)
+# 한국 서버(셀프 호스티드 러너): 작업 폴더가 매번 지워지므로 브라우저 프로필을 밖(NAVER_PROFILE)에 둔다.
+# 이 경우 로그인은 그 서버에서 직접 한 것만 쓰고, 다른 곳의 쿠키 파일은 섞지 않는다.
+PROFILE = Path(os.environ.get("NAVER_PROFILE") or BASE / "profile")
 
 
 def launch(p):
-    ctx = p.chromium.launch_persistent_context(str(BASE / "profile"), headless=False, locale="ko-KR",
+    ctx = p.chromium.launch_persistent_context(str(PROFILE), headless=False, locale="ko-KR",
                                                viewport={"width": 1280, "height": 900})
-    if STATE.exists():
+    if STATE.exists() and not os.environ.get("NAVER_PROFILE"):
         ctx.add_cookies(json.loads(STATE.read_text(encoding="utf-8"))["cookies"])
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
     return ctx, page

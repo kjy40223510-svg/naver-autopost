@@ -1,0 +1,15 @@
+{"file": "posts/20261213_1240_marriage_grant_faq.html", "keyword": "2027 혼인신고 지원금",
+ "keyword_score": {"monthly": 1440, "score": 21.6, "grade": "양호"},
+ "title_candidates": [
+  {"id": "A", "title": "2027 혼인신고 지원금 언제부터? 신고 전 확인할 순서", "why": "검색어 시작, 질문형, 과장 없음"},
+  {"id": "B", "title": "2027 혼인신고 지원금 100만원 총정리", "why": "총정리 반복, 확정 안 된 내용과 충돌"},
+  {"id": "C", "title": "2027 혼인신고 지원금 vs 지자체 결혼축하금", "why": "비교형이나 근거 자료 부족"}],
+ "intro_candidates": [
+  {"id": "A", "text": "언제 들어오냐는 질문으로 시작, 확인된 것과 미확정을 나눠 안내", "why": "독자 질문 직접 시작"},
+  {"id": "B", "text": "정부안 요약으로 시작", "why": "기존 글과 유사"},
+  {"id": "C", "text": "12월 신고 고민 상황으로 시작", "why": "키워드가 늦게 등장"}],
+ "selected": {"title": "A", "intro": "A", "reason": "검색어 선두 배치, 질문형, 롱테일 의도(언제부터) 충족"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 20, "practical_trust": 20, "readability_dwell": 17, "follow_monetize": 17}, "total": 74, "lint_score": 70, "fixes": ["분량·사진·형식 중복 수정"], "action": "rewrite"},
+  {"round": 2, "scores": {"search_intent": 23, "practical_trust": 22, "readability_dwell": 22, "follow_monetize": 21}, "total": 88, "lint_score": 100, "fixes": ["CHECK 형식으로 변경, 사진 추가, 키워드 보강"], "action": "accept"}],
+ "final_total": 88, "lint_pass": true}

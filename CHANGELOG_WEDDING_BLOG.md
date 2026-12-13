@@ -167,3 +167,9 @@
 - 원인: 저장 쿠키 NID_AUT/NID_SES가 세션 쿠키(만료 없음) = '로그인 상태 유지' 미체크 → 몇 시간 뒤 서버에서 끊김. 12/11 저녁~12/12 발행 0편.
 - login.py: 유지 미체크면 LOGIN_NO_KEEP 경고 후 실패 코드. relogin.ps1: 로그인 + gh secret set 한 번에.
 - post.yml/maintenance.yml: NEED_LOGIN 실패 시 GitHub 이슈 생성(메일 알림, 중복 방지).
+
+## 2026-12-13 (10) 발행을 PC로 이전
+- 진단: keep-login 새 쿠키도 서버(미국 IP)에서 쓰자 1분 만에 PC·서버 세션 모두 로그인 페이지로 튕김 → 같은 세션을 다른 IP에서 쓰면 네이버가 끊는 것으로 판단.
+- post.yml 예약 제거(수동만), maintenance: stats.py·refresh는 서버에서 안 돌림(검색 노출 점검·insights·주간 리뷰는 로그인 불필요라 유지).
+- run_daily.ps1 재작성: git pull → run_ci.py(하루 1편) / -Stats(stats.py+insights) → commit·push. PC 예약: 19:00 발행, 21:30 보충, 23:20 통계.
+- relogin.ps1: 시크릿 갱신 제거(PC 로그인만). 디버그: post.py EDITOR_FAIL 출력, diag_editor.py/diag.yml.

@@ -50,9 +50,10 @@ try {
     git diff --cached --quiet
     if ($LASTEXITCODE -ne 0) {
         Invoke-Logged git @("commit", "-q", "-m", $msg) | Out-Null
-        Invoke-Logged git @("pull", "-q", "--rebase") | Out-Null
-        Invoke-Logged git @("push", "-q") | Out-Null
     }
+    # 예약 단계에서 만든 커밋까지 항상 올린다
+    Invoke-Logged git @("pull", "-q", "--rebase") | Out-Null
+    Invoke-Logged git @("push", "-q") | Out-Null
     Write-Log "done"
 }
 finally {

@@ -73,6 +73,13 @@ if last_chk:
 else:
     out.append("- 검색 노출: 아직 점검 기록 없음")
 
+ib = rd(S / "index_body.csv"); lb = max((r["checked"] for r in ib), default=None)
+if lb:
+    rows_b = [r for r in ib if r["checked"] == lb]; miss = [r for r in rows_b if r["indexed"] == "0"]
+    out.append(f"- 검색 등록(본문 문장 검색, {lb}): **{len(rows_b) - len(miss)}/{len(rows_b)}** — 누락된 글은 순위 문제가 아니라 네이버가 검색에 안 넣은 것")
+    new_miss = [r for r in miss if (today - date.fromisoformat(r["post_date"])).days >= 3]
+    if len(new_miss) >= len(rows_b) * 0.7:
+        out.append("- ⚠️ 대부분 누락 상태: 글 수정·재발행·삭제 금지, 하루 1편 유지, 제목·본문에 과한 키워드 반복 금지, 외부 링크 최소화. 콘텐츠 실험보다 '정상 블로그 신호'가 우선")
 out += ["", "## 읽히는 글 (누적 조회수 상위) → 이 주제의 후속·연관 글 우선"]
 top = sorted([p for p in posts if p["views"]], key=lambda p: -p["views"])[:8]
 out += [f"- {p['views']}회 · {p['category']} · {p['format']} · {p['title']}" for p in top] or ["- (아직 없음)"]

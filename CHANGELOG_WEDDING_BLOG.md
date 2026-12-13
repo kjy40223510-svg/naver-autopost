@@ -173,3 +173,10 @@
 - post.yml 예약 제거(수동만), maintenance: stats.py·refresh는 서버에서 안 돌림(검색 노출 점검·insights·주간 리뷰는 로그인 불필요라 유지).
 - run_daily.ps1 재작성: git pull → run_ci.py(하루 1편) / -Stats(stats.py+insights) → commit·push. PC 예약: 19:00 발행, 21:30 보충, 23:20 통계.
 - relogin.ps1: 시크릿 갱신 제거(PC 로그인만). 디버그: post.py EDITOR_FAIL 출력, diag_editor.py/diag.yml.
+
+## 2026-12-13 (11) 조회수 0 원인 진단 = 검색 누락
+- 본문 고유 문장 검색: 12/7 오후 이후 글 전부 검색 미등록(3/23만 등록). 순위·키워드 문제가 아니라 네이버가 새 글을 검색에 넣지 않는 상태.
+- 추정 원인: 하루 5편 + 발행마다 모음글 재발행 + 삭제 시도·일괄 수정 → 자동 양산 판정. 대응: 하루 1편, 발행 후 수정 0, 모음글 재발행 중단(서버 예약 제거로 이미 중단).
+- 글 주제가 '취미'로 발행되던 것 발견 → post.py가 '육아·결혼'으로 설정.
+- index_check.py: 본문 문장 검색으로 등록/누락 기록(stats/index_body.csv), insights에 등록률·경고 표시.
+- 통계: 누적 1,133 / 이웃 6 (12/13, PC 수집 재개).

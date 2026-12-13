@@ -266,6 +266,17 @@ with sync_playwright() as p:
             now = fr.locator("button[class*=selectbox_button]").first.inner_text().strip()
             if now != category:
                 raise SystemExit(f"CATEGORY_MISMATCH {now}")
+        # 2026-12-13: 글 주제가 '취미'로 들어가던 것 → 육아·결혼으로 통일 (블로그 주제 일관성)
+        try:
+            lk = fr.locator("a[aria-label='주제 목록 버튼']").first
+            if lk.count() and "육아·결혼" not in lk.inner_text():
+                lk.click(); pause()
+                lay = fr.locator("[class*=layer_publish]").first
+                lay.get_by_text("육아·결혼", exact=True).first.click(); pause()
+                lay.get_by_role("button", name="확인").last.click(); pause()
+            print("TOPIC", lk.inner_text().strip(), flush=True)
+        except Exception as e:
+            print("TOPIC_ERR", str(e)[:100], flush=True)
         inp = fr.locator("input[class*=tag_input]").first
         if tag_list(fr):
             inp.click()

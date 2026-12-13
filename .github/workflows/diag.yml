@@ -1,0 +1,25 @@
+name: diag-editor
+on: workflow_dispatch
+concurrency:
+  group: naver-blog-post
+  cancel-in-progress: false
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: { TZ: Asia/Seoul, PYTHONIOENCODING: utf-8, CI: "true" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-nanum xvfb
+          pip install -q playwright pillow && python -m playwright install --with-deps chromium
+      - env: { AUTH_STATE: "${{ secrets.NAVER_AUTH_STATE }}" }
+        run: |
+          printf '%s' "$AUTH_STATE" > _auth.txt
+          if head -c1 _auth.txt | grep -q '{'; then mv _auth.txt auth_state.json; else base64 -d _auth.txt > auth_state.json; fi
+      - run: xvfb-run -a python diag_editor.py; rm -f auth_state.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: diag, path: debug/, if-no-files-found: ignore }

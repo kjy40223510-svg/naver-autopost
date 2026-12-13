@@ -195,7 +195,12 @@ with sync_playwright() as p:
         fr = page.main_frame
     else:
         page.goto(f"https://blog.naver.com/{BLOG_ID}?Redirect=Write&")
-        page.wait_for_selector("iframe#mainFrame", timeout=30000)
+        try:
+            page.wait_for_selector("iframe#mainFrame", timeout=30000)
+        except Exception:
+            (BASE / "debug").mkdir(exist_ok=True); page.screenshot(path=str(BASE / "debug/editor_fail.png"), full_page=True)
+            print("EDITOR_FAIL url=", page.url, "| text=", page.locator("body").inner_text()[:600].replace(chr(10), " / "), flush=True)
+            raise
         fr = page.frame(name="mainFrame")
     fr.wait_for_selector(".se-documentTitle", timeout=30000); pause(2, 3)
     for sel in (".se-popup-button-cancel", ".se-help-panel-close-button"):

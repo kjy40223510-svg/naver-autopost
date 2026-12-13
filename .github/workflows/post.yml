@@ -11,6 +11,7 @@ on:
         default: true
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: naver-blog-post
   cancel-in-progress: false
@@ -49,13 +50,26 @@ jobs:
           else base64 -d _auth.txt > auth_state.json; rm -f _auth.txt; fi
           python -c "import json;d=json.load(open('auth_state.json',encoding='utf-8'));print('AUTH_STATE_OK cookies=',len(d.get('cookies',[])))"
       - name: Write and post
-        run: xvfb-run -a python run_ci.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry) && '--dry' || '' }}
+        run: |
+          set -o pipefail
+          xvfb-run -a python run_ci.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry) && '--dry' || '' }} 2>&1 | tee run.log
       - name: Update hub post (모음글)
         if: success() && !(github.event_name == 'workflow_dispatch' && inputs.dry)
         run: |
           if git diff -U0 posts/log.csv | grep -q '^+.*PUBLISHED'; then
             python make_hub.py && xvfb-run -a python post.py posts/_hub.html --update "$(cat posts/hub.txt)" --publish || echo "HUB_UPDATE_FAILED"
           else echo "no new post"; fi
+      - name: Login alert (메일 알림)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if grep -q NEED_LOGIN run.log 2>/dev/null; then
+            T="🔑 네이버 로그인 풀림 — 자동 발행 멈춤"
+            if [ -z "$(gh issue list --state open --search "$T in:title" --json number -q '.[].number')" ]; then
+              gh issue create --title "$T" --body "PC PowerShell에서 실행: cd \$HOME\\Downloads\\naver_autopost ; .\\relogin.ps1 — 로그인할 때 [로그인 상태 유지] 꼭 체크. 끝나면 이 이슈를 닫아주세요. (run: ${{ github.run_id }})"
+            fi
+          fi
       - name: Save posts/log back to repo
         if: always()
         run: |

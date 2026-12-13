@@ -162,3 +162,8 @@
 - maintenance.yml: stats 작업에 노출 점검·요약 추가 / 월요일 report에 Claude 주간 리뷰(weekly_review.md → stats/strategy.md만 수정 가능) + 리포트 이슈에 요약 첨부
 - daily_prompt 0-1: 글 쓰기 전에 insights.md·주간 전략을 먼저 읽고 따르도록
 - 기준선(12/11): 검색 노출 2/23, 조회 기록 있는 글 5편(12/9 기준)
+
+## 2026-12-13 (9) 로그인 풀림 원인·대응
+- 원인: 저장 쿠키 NID_AUT/NID_SES가 세션 쿠키(만료 없음) = '로그인 상태 유지' 미체크 → 몇 시간 뒤 서버에서 끊김. 12/11 저녁~12/12 발행 0편.
+- login.py: 유지 미체크면 LOGIN_NO_KEEP 경고 후 실패 코드. relogin.ps1: 로그인 + gh secret set 한 번에.
+- post.yml/maintenance.yml: NEED_LOGIN 실패 시 GitHub 이슈 생성(메일 알림, 중복 방지).

@@ -1,0 +1,14 @@
+{"file": "posts/20261215_1900_return_gift_vs_gifticon.html", "keyword": "결혼답례품",
+ "keyword_score": {"keyword": "결혼답례품", "monthly": 15390, "score": 230.8, "grade": "양호", "note": "이번 실행은 KEYWORD_API_MISSING → 2026-12-12 keyword_score.py 조회값(미발행 FAILED 글에서 기록) 재사용. 자동완성: '답례품 기프티콘', '답례품 기프티콘 방법', '모바일 답례품 보내는 방법' 확인"},
+ "title_candidates": [
+  {"id": "A", "title": "결혼답례품 기프티콘으로 보내도 될까? 실물 답례품과 비교", "why": "메인 검색어 맨 앞, 자동완성 '답례품 기프티콘' 포함, 질문형+비교형, 과장 없음"},
+  {"id": "B", "title": "결혼답례품 실물 vs 기프티콘, 하객별 고르는 법", "why": "비교형으로 명확하지만 12/12 '하객 상황별' 제목과 구조가 겹침"},
+  {"id": "C", "title": "모바일 답례품 보내는 방법, 결혼식 못 온 하객에게", "why": "롱테일이지만 메인 키워드(결혼답례품)가 빠지고 검색량 확인 불가"}],
+ "intro_candidates": [
+  {"id": "A", "text": "축의금은 계좌로 받았는데, 식장에 못 오신 분께는 뭘 드려야 할까요?", "why": "독자 상황 질문으로 바로 시작, 최근 글들의 인사 도입과 다름"},
+  {"id": "B", "text": "결혼답례품, 요즘은 기프티콘으로도 많이 보내요.", "why": "검색어는 있지만 밋밋함"},
+  {"id": "C", "text": "안녕하세요 웨딩마스타예요. 오늘은 답례품 이야기예요.", "why": "반복되는 인사 패턴"}],
+ "selected": {"title": "A", "intro": "A", "reason": "검색어 선두+질문형 제목, VS 형식에 맞는 상황 질문 도입으로 최근 글들과 차별화"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 22, "practical_trust": 22, "readability_dwell": 22, "follow_monetize": 21}, "total": 87, "lint_score": 100, "fixes": ["초안에서 lint 경고 없음, 유효기간·환불 수치는 2025.9 공정위 표준약관 개정 보도로 확인한 것만 사용", "분량 1,207자로 VS 형식 범위 내"], "action": "accept"}],
+ "final_total": 87, "lint_pass": true}

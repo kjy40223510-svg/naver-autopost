@@ -1,0 +1,16 @@
+{"file": "posts/20261216_1900_honeymoon_docs_qa.html", "keyword": "신혼여행 준비물",
+ "keyword_score": {"keyword": "신혼여행 준비물", "monthly": 430, "grade": "양호", "note": "이번 실행은 KEYWORD_API_MISSING → 2026-12-10 keyword_score.py 조회값(미발행 FAILED 글 honeymoon_packing에서 기록) 재사용. 해당 글은 log.csv상 FAILED로 미발행이라 주제 중복 아님. 형식·제목·도입·소제목은 새로 작성(QA)."},
+ "title_candidates": [
+  {"id": "A", "title": "신혼여행 준비물, 여권 유효기간 몇 개월 남아야 할까?", "why": "메인 검색어로 시작, 실제 궁금증을 질문형으로, 이전 미발행 초안(체크리스트형)과 구조 다름"},
+  {"id": "B", "title": "신혼여행 준비물 질문 5가지, 여권·ETIAS·면세한도까지", "why": "숫자형이지만 나열이 길어 클릭 포인트가 흐림"},
+  {"id": "C", "title": "신혼여행 준비물 챙기기 전 묻는 5가지, 서류부터 짐까지", "why": "검색어 위치는 좋으나 구체 정보가 제목에 없음"}],
+ "intro_candidates": [
+  {"id": "A", "text": "안녕하세요~ 웨딩마스타입니다. 신혼여행 준비물 질문을 모아봤어요.", "why": "최근 글과 같은 인사형 도입 — 반복 위험"},
+  {"id": "B", "text": "캐리어는 다 쌌는데, 여권 만료일은 확인해 보셨나요? 신혼여행 준비물 중 발목을 잡는 건 서류예요.", "why": "독자 상황 질문으로 바로 시작, 첫 3줄에 검색어"},
+  {"id": "C", "text": "ETIAS 시행일이 또 미정이 됐어요. 유럽 신혼여행 준비 중이라면…", "why": "뉴스형 도입이지만 유럽 독자로 범위가 좁아짐"}],
+ "selected": {"title": "A", "intro": "B", "reason": "검색어 맨 앞 + 구체 질문형 제목, 인사 없이 독자 상황으로 시작해 최근 글(VS·CHECK·CASE)과 도입이 겹치지 않음"},
+ "rounds": [{"round": 1, "scores": {"search_intent": 23, "practical_trust": 22, "readability_dwell": 22, "follow_monetize": 21},
+             "total": 88, "lint_score": 100,
+             "fixes": ["ETIAS는 시행일 미정·'이르면 2027년' 보도로만 표기", "여권 6개월은 '나라마다 다름, 많은 나라가 요구'로 완화", "자진신고 감면 한도 금액은 출처 간 불일치(15만/20만원)라 생략하고 '관세의 30% 범위'만 표기"],
+             "action": "accept"}],
+ "final_total": 88, "lint_pass": true}

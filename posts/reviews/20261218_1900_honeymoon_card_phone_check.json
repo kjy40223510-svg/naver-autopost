@@ -1,0 +1,18 @@
+{"file": "posts/20261218_1900_honeymoon_card_phone_check.html", "keyword": "신혼여행 준비물",
+ "keyword_score": {"keyword": "신혼여행 준비물", "monthly": 430, "grade": "양호", "note": "이번 실행은 KEYWORD_API_MISSING → 2026-12-10 keyword_score.py 조회값 재사용(측정값 없는 새 키워드에 숫자를 지어내지 않기 위해 측정된 키워드 중 선택). 자동완성: '신혼여행 준비물 리스트', '해외원화결제 차단', '해외여행 esim', '신혼여행 카드' 확인. 12/16 글(여권·ETIAS·면세 QA)과 달리 카드·통신·안전등록 설정만 다룸, 신혼여행 카테고리 첫 글."},
+ "title_candidates": [
+  {"id": "A", "title": "신혼여행 준비물, 출국 전 카드·휴대폰 설정 4가지 순서", "why": "메인어로 시작, 숫자형, 최근 질문형 제목(12/16·12/17)과 구조 다름"},
+  {"id": "B", "title": "신혼여행 준비물 중 해외원화결제 차단, 카드마다 해야 할까?", "why": "구체적이나 질문형이 최근 2편 연속이라 반복"},
+  {"id": "C", "title": "신혼여행 준비물 총정리, 카드·eSIM·동행서비스까지", "why": "총정리 패턴 반복 지양 → 탈락"}
+ ],
+ "intro_candidates": [
+  {"id": "A", "text": "캐리어는 다 쌌는데 카드와 휴대폰 설정은 해 두셨나요? 짐보다 설정이 더 헷갈려요.", "why": "독자 상황 질문으로 시작, 인사 없이 바로 본론"},
+  {"id": "B", "text": "해외에서 원화로 결제하면 수수료가 더 붙는다는 금감원 안내로 시작.", "why": "뉴스형 도입이나 CHECK 형식과 덜 맞음"},
+  {"id": "C", "text": "안녕하세요 웨딩마스타입니다, 신혼여행 출발 전 설정 정리.", "why": "반복되는 인사 패턴 → 탈락"}
+ ],
+ "selected": {"title": "A", "intro": "A", "reason": "검색어 맨 앞+숫자형, 도입이 최근 글들과 다르고 과장 없음"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 21, "practical_trust": 22, "readability_dwell": 21, "follow_monetize": 19}, "total": 83, "lint_score": 100, "fixes": ["분량 1,008자로 하한 근접 → 해외결제 잠금 해제·카드 분산 보관 실용 문단 추가"], "action": "rewrite"},
+  {"round": 2, "scores": {"search_intent": 22, "practical_trust": 23, "readability_dwell": 22, "follow_monetize": 20}, "total": 87, "lint_score": 100, "fixes": [], "action": "accept"}
+ ],
+ "final_total": 87, "lint_pass": true}

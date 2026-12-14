@@ -36,7 +36,7 @@ try {
         if (-not $Dry) {
             # 1) 앞으로 며칠은 네이버 '예약 발행'으로 채움 → PC가 꺼져 있어도 매일 19:00 발행
             Write-Log "ahead"
-            $rc = Invoke-Logged python @("run_ci.py", "--ahead", "4")
+            $rc = Invoke-Logged python @("run_ci.py", "--ahead", "6")
             Write-Log "ahead exit $rc"
             Invoke-Logged git @("add", "posts") | Out-Null
             Invoke-Logged git @("commit", "-q", "-m", "schedule (PC): $(Get-Date -Format 'yyyy-MM-dd HH:mm')") | Out-Null

@@ -47,8 +47,8 @@ if "--ahead" in sys.argv:
         when = datetime.strptime(f"{d} {HOUR}", "%Y-%m-%d %H:%M")
         if when < now + timedelta(minutes=30):
             continue   # 오늘 19시가 이미 지났거나 임박 → 내일부터
-        if made >= 2:
-            print("AHEAD_PAUSE: 한 번에 최대 2편만 예약 (나머지는 다음 실행 때)"); break
+        if made >= 3:
+            print("AHEAD_PAUSE: 한 번에 최대 3편만 예약 (나머지는 다음 실행 때)"); break
         mode = f"SCHEDULE={d} {HOUR} (publish with --publish --schedule \"{d} {HOUR}\"; log as SCHEDULED)"
         prompt = (f"Read daily_prompt.md in the current folder and follow it exactly to write and schedule one blog post. "
                   f"Mode: {mode}. Daily limit for {d}: 1 post. Ignore any DRY_RUN environment variable; use this mode. "

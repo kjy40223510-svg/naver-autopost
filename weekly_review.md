@@ -3,8 +3,14 @@
 너는 네이버 블로그 "두리살림 연구소"(blog.naver.com/two-of-us-wedding) 운영 담당이다. 목표: 검색 노출·방문자·이웃 늘리기.
 이번 작업은 **글을 쓰지 않는다.** 데이터를 보고 `stats/strategy.md` 한 파일만 새로 쓴다.
 
+## 현재 운영 방식 (2026-12-13~, 이걸 전제로 판단)
+- 네이버 로그인 작업은 **PC에서만** 한다. 발행은 PC가 네이버 **예약 발행**(매일 19:00)으로 며칠 치를 미리 걸어둔다. log.csv의 `SCHEDULED`는 정상 상태이고, 서버가 매일 밤 RSS로 확인해 PUBLISHED로 바꾼다.
+- GitHub 시크릿 NAVER_AUTH_STATE는 더 이상 쓰지 않는다 → 갱신을 요청하지 않는다. 12/13 이전 NEED_LOGIN 실패는 지난 일이다.
+- 핵심 지표는 `stats/index_body.csv`의 **검색 등록률**(본문 문장 검색). 12/7 이후 글 대부분이 검색 누락 상태에서 출발했다(12/13 기준 3/23).
+
 ## 읽을 것
 - `stats/insights.md` (자동 요약: 읽히는 글·검색 노출·카테고리/형식별 성과·유입 검색어)
+- `stats/index_body.csv` (날짜별 검색 등록/누락 — 회복 여부의 기준)
 - `stats/index_check.csv` (날짜별 제목 검색 노출 기록 — 추세를 본다: 노출 글 수가 늘고 있나)
 - `stats/history.csv`, `stats/post_views.csv`, `stats/search_keywords.csv`
 - `posts/log.csv` (발행 목록), 최근 7일 원고 `posts/*.html` 몇 개 (형식·제목·도입이 실제로 다양했는지)

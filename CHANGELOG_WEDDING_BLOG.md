@@ -193,3 +193,11 @@
 - daily_prompt: SCHEDULE 모드(log에 예약 날짜·SCHEDULED 기록, 시점 표현은 예약일 기준).
 - resolve_scheduled.py: RSS로 발행 확인 → log.csv PUBLISHED+URL (서버 23:50, 로그인 불필요).
 - run_daily.ps1: 예약 채우기 → 오늘 몫 비었으면 즉시 발행. 1900 작업에 '로그온 3분 후' 트리거 추가.
+
+## 2026-12-14 (14) 설치한 스킬을 운영에 연결 + 빈틈 수리
+- 글쓰기 4-2: korean-humanizer 지침(docs/humanize_ko.md, MIT 사본)으로 AI 티 제거 — S1 0건·변경률 ≤30%, 수치·출처·태그 불변. (스킬 자체 호출은 '공개 게시 전 사람 승인' 규칙 때문에 자동 발행을 멈출 수 있어 지침만 사용)
+- 2절: agent-reach youtube/web 검색으로 실제 질문 표현 수집 (allowlist 추가, 실검증 OK).
+- 인스타 카드: PC 이전 후 빠져 있던 단계 → 서버 23:50(stats)에서 resolve_scheduled 다음 ig_post.py 실행.
+- run_daily -Stats: 20초 대기 + 실패 시 60초 후 1회 재시도 (12/14 브라우저 충돌로 통계 실패).
+- weekly_review.md: PC·예약 발행 전제, NAVER_AUTH_STATE 갱신 요청 금지, 검색 등록률(index_body) 중심.
+- 12/14 예약 글 정상 발행 확인 (224514654237), 12/15~18 예약 완료.

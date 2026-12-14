@@ -62,6 +62,15 @@ jobs:
           python resolve_scheduled.py || true
           python index_check.py || true
           python insights.py
+      - name: Instagram card carousel (새로 발행된 블로그 글)
+        if: always() && env.TASK == 'stats'
+        env:
+          CI: "true"
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          git config user.name "naver-autopost-bot"; git config user.email "actions@users.noreply.github.com"
+          python ig_post.py || echo "IG_STEP_FAILED"
       - name: Weekly strategy review (Claude)
         if: env.TASK == 'report'
         run: |

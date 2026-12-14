@@ -32,7 +32,8 @@ def published():
 
 SCRIPTS = ["make_cards.py", "stock_photo.py", "post.py", "count_chars.py", "keywords.py", "keyword_score.py", "scripts/review_post.py", "scripts/analyze_blog_bench.py"]
 ALLOWED = ",".join(["WebSearch", "WebFetch", "Read", "Write", "Edit", "Glob", "Grep"] +
-                   [f"Bash({py} {s}:*)" for s in SCRIPTS for py in ("python", "python3")])
+                   [f"Bash({py} {s}:*)" for s in SCRIPTS for py in ("python", "python3")] +
+                   ["Bash(agent-reach youtube:*)", "Bash(agent-reach web:*)"])
 RULES = ("Run every script exactly as `python <script> <args>` from the current folder "
          "(no cd, no env-var prefix, no python3, no pipes or &&). ")
 

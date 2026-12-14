@@ -27,7 +27,9 @@ try {
     Invoke-Logged git @("pull", "-q", "--rebase", "--autostash") | Out-Null
     if ($Stats) {
         Write-Log "stats"
-        Invoke-Logged python @("stats.py") | Out-Null
+        Start-Sleep -Seconds 20   # 직전 작업의 브라우저가 완전히 닫히도록
+        $rc = Invoke-Logged python @("stats.py")
+        if ($rc -ne 0) { Write-Log "stats retry"; Start-Sleep -Seconds 60; Invoke-Logged python @("stats.py") | Out-Null }
         Invoke-Logged python @("insights.py") | Out-Null
         $msg = "stats (PC): $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
     } else {

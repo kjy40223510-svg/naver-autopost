@@ -34,6 +34,20 @@ with sync_playwright() as p:
         kws = [(m.group(1).strip(), float(m.group(2))) for m in re.finditer(r"^(.+?)	([\d.]+)%\s*$", kb, re.M)][:20]
     except Exception as e:
         print("RANK_ERR", str(e)[:100])
+    # 지난 7일 날짜별 글 조회수 (PC가 꺼져 있던 날도 채움) — 통계 내부 API, 읽기만
+    back = {}
+    try:
+        pg = ctx.new_page(); pg.goto(f"https://blog.stat.naver.com/blog/rank/cv/content?blogId={BLOG_ID}"); time.sleep(4)
+        from datetime import timedelta
+        for i in range(1, 8):
+            d_ = (datetime.now() - timedelta(days=i)).strftime("%Y-%m-%d")
+            j = pg.request.get(f"https://blog.stat.naver.com/api/blog/rank/cvContentPc?timeDimension=DATE&startDate={d_}&exclude=",
+                               headers={"Referer": pg.url}).json()
+            rw = j["result"]["statDataList"][0]["data"]["rows"]
+            back[d_] = [(t, int(c)) for t, c in zip(rw.get("title", []), rw.get("cv", [])) if t]
+            time.sleep(1)
+    except Exception as e:
+        print("BACKFILL_ERR", str(e)[:100])
     ctx.close()
 row = {"date": datetime.now().strftime("%Y-%m-%d"), "time": datetime.now().strftime("%H:%M"),
        "today": num(today and today.group(1)), "total": num(total and total.group(1)),
@@ -50,3 +64,14 @@ for name, rows, head in (("post_views.csv", views, ["date", "title", "views"]), 
         w = csv.writer(fp); new and w.writerow(head)
         for a, b in rows: w.writerow([d, a, b])
 print("VIEWS", views[:10], "KEYWORDS", kws[:10])
+
+# 백필: 해당 날짜 기존 줄을 지우고 API 값으로 교체 (오늘 줄은 그대로)
+if back:
+    f = BASE / "stats" / "post_views.csv"
+    keep = [r for r in csv.reader(f.open(encoding="utf-8"))][1:] if f.exists() else []
+    keep = [r for r in keep if r and r[0] not in back]
+    keep += [[d_, t, c] for d_, rows_ in back.items() for t, c in rows_]
+    keep.sort(key=lambda r: r[0])
+    with f.open("w", encoding="utf-8", newline="") as fp:
+        w = csv.writer(fp); w.writerow(["date", "title", "views"]); w.writerows(keep)
+    print("BACKFILL", {k: len(v) for k, v in back.items()})

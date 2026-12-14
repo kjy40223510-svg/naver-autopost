@@ -92,6 +92,20 @@ out += ["", "## 안 읽히고 검색에도 안 잡히는 글 (발행 3일 이상
 bad = [p for p in posts if p["age"] >= 3 and not p["views"] and p["rank"] == 0]
 out += [f"- {p['date']} · {p['category']} · {p['format']} · {p['title']}" for p in bad[-15:]] or ["- (없음)"]
 
+# 많이 읽힌 글 vs 안 읽힌 글 — 제목·형식 특징 비교 (발행 3일 이상만)
+ib_last = {}
+for r in rd(S / "index_body.csv"):
+    ib_last[r["logno"]] = r["indexed"]
+old_ = [p for p in posts if p["age"] >= 3]
+hi = [p for p in old_ if p["views"] >= 3]; lo = [p for p in old_ if p["views"] == 0]
+def feat(g):
+    if not g: return "-"
+    n = len(g); pct = lambda f: f"{100 * sum(1 for p in g if f(p)) // n}%"
+    return (f"{n}편 | 제목 평균 {sum(len(p['title']) for p in g) // n}자 | 숫자 포함 {pct(lambda p: re.search(r'[0-9]', p['title']))}"
+            f" | 질문형 {pct(lambda p: '?' in p['title'])} | '총정리' {pct(lambda p: '총정리' in p['title'])}"
+            f" | 검색등록 {pct(lambda p: ib_last.get(p['logno']) == '1')} | 카테고리 {', '.join(sorted({p['category'] for p in g}))}")
+out += ["", "## 많이 읽힌 글(조회 3+) vs 안 읽힌 글(0) 비교 — 차이가 큰 특징을 다음 글에 반영",
+        f"- 많이 읽힌 글: {feat(hi)}", f"- 안 읽힌 글: {feat(lo)}"]
 out += ["", "## 카테고리별 (노출/점검, 조회수)"]
 out += [f"- {k}: 노출 {v[1]}/{v[0]}, 조회 {v[2]}" for k, v in rate("category")]
 out += ["", "## 형식별 (노출/점검, 조회수) — '-'는 형식 로테이션 이전 글"]

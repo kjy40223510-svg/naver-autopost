@@ -6,6 +6,7 @@
 - 서버(GitHub Actions, 로그인 없음) 매일 23:50: resolve_scheduled(RSS로 SCHEDULED→PUBLISHED) → index_check(검색 노출·등록) → insights.md → 인스타 카드(ig_post.py, 12/15 정상 게시 확인).
 - 월요일: 서버 Claude가 weekly_review.md → stats/strategy.md (실험 1~2개/주, 실험표 누적).
 - 대체 실행: run_ci.py의 agent() — Claude 실패/한도 소진 시 Codex(ChatGPT 로그인, `codex exec` workspace-write+network)로 1회 대체. Codex로 네이버 에디터 열기까지 검증(12/15). Gemini CLI는 설정이 API키 방식이라 미사용.
+- 스킬(12/16): 전역 claude-seo·marketingskills 설치. 블로그엔 humanizer 한국어 규칙(daily_prompt 4-2), 중복 주제(제목 60%↑ 유사 -30)·제로폭 문자 검사(review_post) 반영. 피드백 루프=insights.py+weekly_review(별도 스킬 불필요).
 - 조회수 비교(12/7~14): 많이 읽힌 글은 전세대출(32)·증여공제(17), 안 읽힌 글은 검색등록 0%·'총정리' 제목 36%.
 - 마지막 커밋: 이 파일 커밋 (git log -1).
 

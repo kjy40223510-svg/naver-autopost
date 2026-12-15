@@ -202,3 +202,4 @@
 - weekly_review.md: PC·예약 발행 전제, NAVER_AUTH_STATE 갱신 요청 금지, 검색 등록률(index_body) 중심.
 - 12/14 예약 글 정상 발행 확인 (224514654237), 12/15~18 예약 완료.
 - 2026-12-15: run_ci.agent(): Claude 실패 시 Codex exec 대체 (FALLBACK_CODEX 로그). HANDOFF.md 추가. maintenance 서버 로그인 단계 if:false, IG 단계 pillow 설치.
+- 2026-12-16: publish-gate 보강(중복 주제 제목 유사도≥60% -30, 제로폭 문자 -10), daily_prompt 4-2에 공용 humanizer 한국어 규칙. 전역 claude-seo·marketingskills 설치.

@@ -94,8 +94,16 @@ def review(path, kw=""):
         pat = re.compile(r"총정리|한눈에 정리")
         need(not (pat.search(title) and sum(bool(pat.search(t)) for t in recent) >= 2), 8,
              "제목 '총정리/한눈에 정리' 반복 (최근 5개 중 2개 이상) — 질문형·숫자형·비교형으로 바꾸기")
+        # 중복 주제 차단(publish-gate): 이미 발행·예약한 제목과 60% 이상 비슷하면 큰 감점
+        import difflib as _dl
+        allt = [r["title"] for r in _csv.DictReader((ROOT / "posts" / "log.csv").open(encoding="utf-8-sig"))
+                if r["status"] in ("PUBLISHED", "SCHEDULED") and r["title"] != title]
+        sim = max(((_dl.SequenceMatcher(None, title, t).ratio(), t) for t in allt), default=(0, ""))
+        need(sim[0] < 0.6, 30, f"기존 글과 제목 {sim[0]:.0%} 유사 — 중복 주제: {sim[1][:30]}")
     except FileNotFoundError:
         pass
+    # 보이지 않는 문자(제로폭·워터마크) — 복붙·AI 출력 흔적
+    need(not re.search("[\u200b-\u200f\u2060-\u2064\ufeff\u00ad]", raw), 10, "보이지 않는 유니코드 문자(제로폭 등) 포함 — 지울 것")
     # 네이버 검색: 키워드 과다 반복(어뷰징 판정)·부족 모두 감점. 최근 글 0~9회 분포 기준
     if kw:
         kc = re.sub(r"\s", "", plain).count(kw.replace(" ", ""))

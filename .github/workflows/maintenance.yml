@@ -70,6 +70,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: |
           git config user.name "naver-autopost-bot"; git config user.email "actions@users.noreply.github.com"
+          pip install -q pillow
           python ig_post.py || echo "IG_STEP_FAILED"
       - name: Weekly strategy review (Claude)
         if: env.TASK == 'report'

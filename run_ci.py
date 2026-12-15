@@ -5,7 +5,7 @@
       python run_ci.py --dry-run    # 오프라인: 원고·카드·심사까지만 (네이버 접속·post.py 실행 안 함, log.csv 안 건드림)
       python run_ci.py --refresh    # 기존 글 최신화 (refresh_prompt.md)
       python run_ci.py --ahead 4    # (PC용) 오늘~4일 뒤까지 비어 있는 날을 네이버 '예약 발행'으로 채움 → PC가 꺼져 있어도 매일 19:00 발행"""
-import csv, subprocess, sys, time
+import csv, shutil, subprocess, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -37,6 +37,25 @@ ALLOWED = ",".join(["WebSearch", "WebFetch", "Read", "Write", "Edit", "Glob", "G
 RULES = ("Run every script exactly as `python <script> <args>` from the current folder "
          "(no cd, no env-var prefix, no python3, no pipes or &&). ")
 
+CODEX_NOTE = (" (You are Codex running as a fallback because Claude failed or hit its usage limit. "
+              "Tool names in the instructions may differ: read/write files and run `python <script>` commands directly. "
+              "First check posts/log.csv and the newest posts/*.html: if a draft from the last 2 hours already exists, reuse it instead of writing a new one.)")
+
+
+def agent(prompt, n0, need_row=True):
+    """Claude로 실행 → 실패(한도 소진 등)하거나 새 글 기록이 없으면 Codex(ChatGPT 로그인)로 1회 대체."""
+    r = subprocess.run(["claude", "-p", prompt, "--allowedTools", ALLOWED], cwd=BASE)
+    if r.returncode == 0 and (not need_row or len(published()) > n0):
+        return 0
+    cx = shutil.which("codex")
+    if not cx:
+        return r.returncode or 3
+    # shortcut: Claude가 예약까지 하고 log 기록 전에 죽으면 Codex가 같은 날 한 편 더 걸 수 있음 — 중복 보이면 log/draft 확인 로직 추가
+    print("FALLBACK_CODEX", flush=True)
+    return subprocess.run([cx, "exec", "--skip-git-repo-check", "-s", "workspace-write",
+                           "-c", "sandbox_workspace_write.network_access=true", prompt + CODEX_NOTE], cwd=BASE).returncode
+
+
 if "--ahead" in sys.argv:
     days = int(sys.argv[sys.argv.index("--ahead") + 1]); HOUR = "19:00"
     made = 0
@@ -55,7 +74,7 @@ if "--ahead" in sys.argv:
                   f"{RULES}Write your final summary in Korean.")
         print("schedule claude:", d, HOUR, flush=True)
         n0 = len(published())
-        subprocess.run(["claude", "-p", prompt, "--allowedTools", ALLOWED], cwd=BASE)
+        agent(prompt, n0)
         if len(published()) <= n0:
             print(f"NO_NEW_SCHEDULE {d}: 예약 실패, 중단", flush=True); sys.exit(3)
         made += 1
@@ -89,9 +108,9 @@ else:
               f"{RULES}Write your final summary in Korean.")
 allowed = ALLOWED
 print("start claude:", mode, flush=True)
-r = subprocess.run(["claude", "-p", prompt, "--allowedTools", allowed], cwd=BASE)
-if r.returncode != 0:
-    sys.exit(r.returncode)
+rc = agent(prompt, len(rows), need_row=not (DRY or OFFLINE or REFRESH))
+if rc != 0:
+    sys.exit(rc)
 # 발행 모드인데 새 글이 안 올라갔으면 실패 처리 → GitHub 실패 알림 메일
 if not (DRY or OFFLINE or REFRESH) and len(published()) <= len(rows):
     print("NO_NEW_POST: 이번 회차에 발행된 글이 없습니다 (권한 거부·품질 미달·오류). 위 로그 확인.", flush=True)

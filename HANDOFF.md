@@ -5,6 +5,7 @@
 - 발행: **PC에서만** 네이버 로그인. PC가 `run_ci.py --ahead 6`로 7일 치를 네이버 **예약 발행(매일 19:00)** → PC 꺼져도 발행됨. 12/19까지 예약(12/19 작성 중).
 - 서버(GitHub Actions, 로그인 없음) 매일 23:50: resolve_scheduled(RSS로 SCHEDULED→PUBLISHED) → index_check(검색 노출·등록) → insights.md → 인스타 카드(ig_post.py, 12/15 정상 게시 확인).
 - 월요일: 서버 Claude가 weekly_review.md → stats/strategy.md (실험 1~2개/주, 실험표 누적).
+- 대체 실행: run_ci.py의 agent() — Claude 실패/한도 소진 시 Codex(ChatGPT 로그인, `codex exec` workspace-write+network)로 1회 대체. Codex로 네이버 에디터 열기까지 검증(12/15). Gemini CLI는 설정이 API키 방식이라 미사용.
 - 조회수 비교(12/7~14): 많이 읽힌 글은 전세대출(32)·증여공제(17), 안 읽힌 글은 검색등록 0%·'총정리' 제목 36%.
 - 마지막 커밋: 이 파일 커밋 (git log -1).
 

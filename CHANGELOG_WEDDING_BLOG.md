@@ -201,3 +201,4 @@
 - run_daily -Stats: 20초 대기 + 실패 시 60초 후 1회 재시도 (12/14 브라우저 충돌로 통계 실패).
 - weekly_review.md: PC·예약 발행 전제, NAVER_AUTH_STATE 갱신 요청 금지, 검색 등록률(index_body) 중심.
 - 12/14 예약 글 정상 발행 확인 (224514654237), 12/15~18 예약 완료.
+- 2026-12-15: run_ci.agent(): Claude 실패 시 Codex exec 대체 (FALLBACK_CODEX 로그). HANDOFF.md 추가. maintenance 서버 로그인 단계 if:false, IG 단계 pillow 설치.

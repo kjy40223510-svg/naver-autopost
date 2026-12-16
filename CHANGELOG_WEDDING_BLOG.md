@@ -203,3 +203,4 @@
 - 12/14 예약 글 정상 발행 확인 (224514654237), 12/15~18 예약 완료.
 - 2026-12-15: run_ci.agent(): Claude 실패 시 Codex exec 대체 (FALLBACK_CODEX 로그). HANDOFF.md 추가. maintenance 서버 로그인 단계 if:false, IG 단계 pillow 설치.
 - 2026-12-16: publish-gate 보강(중복 주제 제목 유사도≥60% -30, 제로폭 문자 -10), daily_prompt 4-2에 공용 humanizer 한국어 규칙. 전역 claude-seo·marketingskills 설치.
+- 2026-12-16: engage_list.py(이웃 소통 목록, 서버 매일), daily_prompt 시즌 우선(12/15~1/31 연말정산 3편 중 1편).

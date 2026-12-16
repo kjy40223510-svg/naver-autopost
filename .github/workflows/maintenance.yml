@@ -62,6 +62,7 @@ jobs:
           python resolve_scheduled.py || true
           python index_check.py || true
           python insights.py
+          python engage_list.py || true
       - name: Instagram card carousel (새로 발행된 블로그 글)
         if: always() && env.TASK == 'stats'
         env:

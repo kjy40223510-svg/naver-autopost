@@ -11,6 +11,7 @@
 - 마지막 커밋: 이 파일 커밋 (git log -1).
 
 ## 다음 할 일
+0. 사용자는 매일 `stats/engage_list.md`(이웃 소통 10명, 서버 23:50 생성)를 보고 직접 댓글·서로이웃. 자동 댓글/신청 금지.
 1. 매일: `git pull` 후 `stats/insights.md` 확인 — 검색 등록률(index_body)이 3/23에서 오르는지가 핵심 지표.
 2. 12/20~21: 등록률 변화 판단. 그대로면 사용자에게 '고객센터 검색 누락 문의' 재권유 + 글쓰기 방식 추가 변경 제안.
 3. 예약 버퍼 확인: `grep SCHEDULED posts/log.csv` — 3일 미만이면 PC에서 `powershell -File run_daily.ps1`.

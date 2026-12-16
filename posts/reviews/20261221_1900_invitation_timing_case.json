@@ -1,0 +1,15 @@
+{"file": "posts/20261221_1900_invitation_timing_case.html", "keyword": "청첩장 돌리는 시기",
+ "keyword_score": "KEYWORD_API_MISSING - 자동완성 확인: '청첩장 돌리는 시기' → '청첩장 돌리는 시기 회사' / '청첩장 뿌리는 시기'(실제 유입어) 존재",
+ "title_candidates": [
+  {"id": "A", "title": "청첩장 돌리는 시기, 회사·친구·어른은 언제 줘야 할까?", "why": "자동완성 메인어로 시작 + '회사' 연관어, 질문형, 상황별 구성과 일치"},
+  {"id": "B", "title": "청첩장 돌리는 시기 회사 동료는 몇 주 전? 상황별 4가지", "why": "롱테일 '회사' 강조, 숫자형이지만 다소 나열식"},
+  {"id": "C", "title": "청첩장 돌리는 시기, 종이청첩장은 3~4주 전이면 될까?", "why": "숫자 기준 제시, 다만 상황별 내용이 제목에 안 드러남"}],
+ "intro_candidates": [
+  {"id": "A", "text": "종이 청첩장 박스가 도착했는데 누구부터 언제 줘야 할지 막막한 상황 묘사로 시작", "why": "독자 상황 묘사형, 직전 글(질문 Q&A 도입)과 다름"},
+  {"id": "B", "text": "AK플라자 설문 45.4% 수치로 시작", "why": "숫자 훅, 다만 2010년 자료라 도입에 두기엔 약함"},
+  {"id": "C", "text": "안녕하세요 웨딩마스타 인사 후 시기 결론 제시", "why": "기존 템플릿 반복 위험"}],
+ "selected": {"title": "A", "intro": "A", "reason": "메인 검색어 맨 앞, 질문형으로 최근 '총정리' 제목과 차별, 도입도 최근 글과 다른 상황 묘사형"},
+ "rounds": [
+  {"round": 1, "scores": {"search_intent": 22, "practical_trust": 19, "readability_dwell": 21, "follow_monetize": 20}, "total": 82, "lint_score": 100, "fixes": ["과장 표현 '1위' 제거", "목록 0줄 → 상황별 요약 목록 6줄 추가"], "action": "rewrite"},
+  {"round": 2, "scores": {"search_intent": 22, "practical_trust": 21, "readability_dwell": 22, "follow_monetize": 21}, "total": 86, "lint_score": 100, "fixes": ["설문·우편 자료 연도 명시(2010·2012)와 '우체국 확인' 안내로 신뢰도 보강", "마무리 요약 목록으로 저장 가치 보강"], "action": "accept"}],
+ "final_total": 86, "lint_pass": true}

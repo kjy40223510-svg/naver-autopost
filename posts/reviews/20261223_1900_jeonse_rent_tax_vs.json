@@ -1,0 +1,14 @@
+{"file": "posts/20261223_1900_jeonse_rent_tax_vs.html", "keyword": "전세자금대출 연말정산",
+ "keyword_score": "KEYWORD_API_MISSING - 자동완성 확인: 전세자금대출 연말정산(공제·조건·한도), 월세 세액공제(조건·한도·서류)",
+ "title_candidates": [
+  {"id": "A", "title": "전세자금대출 연말정산, 월세 세액공제와 뭐가 다를까?", "why": "검색어 맨 앞, 질문형이지만 비교 대상이 흐릿함"},
+  {"id": "B", "title": "전세자금대출 연말정산 공제 조건, 40%·400만원 기준", "why": "숫자 구체적이나 월세 검색어 누락"},
+  {"id": "C", "title": "전세자금대출 연말정산 vs 월세 세액공제, 신혼집은 어느 쪽?", "why": "자동완성 검색어 2개 모두 포함, VS형, 독자(신혼집) 명시, 과장 없음"}],
+ "intro_candidates": [
+  {"id": "A", "text": "올해 신혼집 대출 이자, 연말정산에서 얼마나 돌려받을 수 있을까요?", "why": "독자 질문으로 바로 시작, 최근 글 도입과 다름"},
+  {"id": "B", "text": "1월 연말정산을 앞두고 주거비 공제부터 정리해 볼게요.", "why": "평이함, 템플릿 느낌"},
+  {"id": "C", "text": "전세와 월세, 연말정산에서 받는 혜택이 달라요.", "why": "검색어가 늦게 나옴"}],
+ "selected": {"title": "C", "intro": "A", "reason": "검색어 위치·클릭 유도·과장 없음 모두 충족, 유튜브 실제 질문(원금도 공제?) 반영"},
+ "rounds": [{"round": 1, "scores": {"search_intent": 23, "practical_trust": 22, "readability_dwell": 22, "follow_monetize": 20},
+             "total": 87, "lint_score": 96, "fixes": ["내용 맞춤 사진은 맞는 소재가 없어 생략(-4 경고 수용)", "불확실한 반전세 중복공제·계약자 요건은 제외"], "action": "accept"}],
+ "final_total": 87, "lint_pass": true}

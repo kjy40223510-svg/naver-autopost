@@ -76,7 +76,8 @@ for chunk in re.split(r"(<!--(?:IMG|STICKER):.*?-->)", body):
         parts.append(("sticker", ms.group(1).strip()))
     elif m:
         p_ = Path(m.group(1).strip())
-        p_ = p_ if p_.is_absolute() else (BASE / p_)
+        if not p_.is_absolute():  # 이 저장소 기준, 없으면 초안 폴더의 상위(money_blog) 기준
+            p_ = next((b / p_ for b in (BASE, src.resolve().parent.parent) if (b / p_).exists()), BASE / p_)
         if not p_.exists():
             raise SystemExit(f"IMAGE_NOT_FOUND {p_}")
         parts.append(("img", str(p_.resolve())))
@@ -276,10 +277,11 @@ with sync_playwright() as p:
         # 2026-12-13: 글 주제가 '취미'로 들어가던 것 → 육아·결혼으로 통일 (블로그 주제 일관성)
         try:
             lk = fr.locator("a[aria-label='주제 목록 버튼']").first
-            if lk.count() and "육아·결혼" not in lk.inner_text():
+            TOPIC = os.environ.get("NAVER_TOPIC") or "육아·결혼"
+            if lk.count() and TOPIC not in lk.inner_text():
                 lk.click(); pause()
                 lay = fr.locator("[class*=layer_publish]").first
-                lay.get_by_text("육아·결혼", exact=True).first.click(); pause()
+                lay.get_by_text(TOPIC, exact=True).first.click(); pause()
                 lay.get_by_role("button", name="확인").last.click(); pause()
             print("TOPIC", lk.inner_text().strip(), flush=True)
         except Exception as e:

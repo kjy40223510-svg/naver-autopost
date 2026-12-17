@@ -3,7 +3,7 @@ import json, os, time
 from pathlib import Path
 
 BASE = Path(__file__).parent
-BLOG_ID = "two-of-us-wedding"
+BLOG_ID = os.environ.get("NAVER_BLOG_ID") or "two-of-us-wedding"  # 새 블로그(money_blog)는 env로 바꿔 씀
 STATE = BASE / "auth_state.json"   # 쿠키 저장 파일 (외부 공유 금지)
 # 한국 서버(셀프 호스티드 러너): 작업 폴더가 매번 지워지므로 브라우저 프로필을 밖(NAVER_PROFILE)에 둔다.
 # 이 경우 로그인은 그 서버에서 직접 한 것만 쓰고, 다른 곳의 쿠키 파일은 섞지 않는다.

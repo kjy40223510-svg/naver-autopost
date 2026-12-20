@@ -1,0 +1,22 @@
+{
+  "file": "posts/20261224_1900_beotimmok_move_news.html",
+  "keyword": "버팀목전세대출",
+  "keyword_score": "API_MISSING; autocomplete candidate: 버팀목 전세대출 이사갈때",
+  "title_candidates": [
+    {"id": "A", "title": "버팀목전세대출 이사갈 때, 목적물 변경 전 확인할 3가지", "why": "핵심 검색어로 시작하고 이사 전에 필요한 행동을 구체화"},
+    {"id": "B", "title": "버팀목전세대출 이사, 목적물 변경은 은행부터 확인", "why": "검색어와 첫 행동을 앞에 둔 안내형 제목"},
+    {"id": "C", "title": "버팀목전세대출 이사갈 때 새집 계약 전 살필 조건", "why": "계약 전 확인 의도를 직접 담음"}
+  ],
+  "intro_candidates": [
+    {"id": "A", "text": "버팀목전세대출을 쓰다가 이사하면 지금 대출도 새집으로 따라갈 수 있을까요?", "why": "핵심 질문을 첫 줄에 제시"},
+    {"id": "B", "text": "전세 계약이 끝나기 전에 다른 집으로 옮길 예정인가요? 기존 대출을 새집에서도 이어 쓸 수 있는지 먼저 확인해야 해요.", "why": "상황을 먼저 보여주고 행동을 안내"},
+    {"id": "C", "text": "이사할 집은 정했는데 버팀목 대출은 어떻게 옮길지 막막할 수 있어요. 목적물 변경 절차부터 살펴볼게요.", "why": "독자 상황과 글의 범위를 함께 설명"}
+  ],
+  "selected": {"title": "A", "intro": "A", "reason": "검색어가 제목과 첫 문단에 있고, 개인 경험을 꾸미지 않으면서 은행 확인이라는 다음 행동을 보여줌"},
+  "rounds": [
+    {"round": 1, "scores": {"search_intent": 23, "practical_trust": 23, "readability_dwell": 22, "follow_monetize": 22}, "total": 90, "lint_score": 100, "fixes": ["키워드를 제목과 첫 문단에 배치", "장문을 나누고 목적물 변경과 추가 대출 심사를 구분", "공식 출처 중심으로 계약 전 확인 사항을 정리"], "action": "accept"}
+  ],
+  "final_total": 90,
+  "lint_pass": true,
+  "sources": ["https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020401.jsp", "https://www.khug.or.kr/hug/web/cs/el/csel000182.jsp?hmpg_cvap_dcd=04&hmpg_sno=150808"]
+}

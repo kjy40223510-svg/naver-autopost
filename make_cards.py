@@ -22,10 +22,11 @@ else:  # 리눅스(GitHub Actions): fonts-nanum
 CREAM, NAVY, SAGE, PINK, GRAY, MUST = "#FBF7F2", "#2E3A59", "#7FA28B", "#E8A0A8", "#6B6B6B", "#E3B04B"
 THEME = {"지원금 정책": SAGE, "신혼집 청약": NAVY, "혼수 가전 비교": PINK, "맞벌이 시간 절약": MUST,
          "출산·육아 지원금": "#6FA8C7", "신혼부부 대출": "#8E7CB8", "웨딩 준비": PINK,
-         "신혼여행": "#4FA3A5", "결혼 비용·예산": "#D9A05B", "세금·연말정산": "#5B7DB1", "신혼집 꾸미기": "#B5838D"}
+         "신혼여행": "#4FA3A5", "결혼 비용·예산": "#D9A05B", "세금·연말정산": "#5B7DB1", "신혼집 꾸미기": "#B5838D",
+         "연말정산·세금": "#C8302B", "연금·건강보험": "#2F7D5B", "지원금·청약": "#C98F1F"}  # 새 블로그(30초 돈꿀팁)
 ACCENT = PINK
 W = H = 1080
-BRAND = "두리살림 연구소"
+BRAND = _os.environ.get("CARD_BRAND") or "두리살림 연구소"  # 새 블로그는 CARD_BRAND·CARD_LOGO(이미지 파일)로 바꿔 씀
 
 
 def fit(d, text, size, maxw, bold=False, minsize=22):
@@ -53,7 +54,7 @@ def thumbnail(s, out, cat=""):
     center(d, 360, s.get("big", ""), 150, acc if acc not in (MUST, PINK) else "#D9707F" if acc == PINK else "#C98F1F", True)
     center(d, 575, s.get("line3", ""), 76, NAVY, True)
     center(d, 680, s.get("line4", ""), 54, NAVY)
-    lg = logo(110); fb = ImageFont.truetype(FB, 42)
+    lg = Image.open(_os.environ["CARD_LOGO"]).convert("RGBA").resize((110, 110)) if _os.environ.get("CARD_LOGO") else logo(110); fb = ImageFont.truetype(FB, 42)
     tw = 110 + 18 + d.textlength(BRAND, font=fb); x0 = (W - tw) / 2
     im.paste(lg, (int(x0), 840), lg)
     d.text((x0 + 128, 868), BRAND, font=fb, fill=NAVY)

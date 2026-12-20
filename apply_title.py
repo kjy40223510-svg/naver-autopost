@@ -3,7 +3,8 @@ import sys, time, json
 from playwright.sync_api import sync_playwright
 from common import launch, ensure_login, BLOG_ID, BASE
 
-IMG = str((BASE / "assets" / "title_966x300.png").resolve())
+import os
+IMG = os.environ.get("NAVER_TITLE_IMG") or str((BASE / "assets" / "title_966x300.png").resolve())
 APPLY = "--apply" in sys.argv
 D = BASE / "debug"
 

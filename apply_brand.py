@@ -1,8 +1,10 @@
 """프로필 이미지 + 모바일 커버 + 소개글 적용 (블로그 정보 페이지)."""
 import sys, time
 from playwright.sync_api import sync_playwright
+from pathlib import Path
 from common import launch, ensure_login, BLOG_ID, BASE
-A = BASE / "assets"; D = BASE / "debug"
+import os
+A = Path(os.environ["NAVER_ASSETS"]) if os.environ.get("NAVER_ASSETS") else BASE / "assets"; D = BASE / "debug"
 INTRO = ("안녕하세요, 웨딩마스타예요~\n"
          "결혼 준비하다 보면 지원금, 청약, 대출… 알아볼 게 끝이 없죠?\n"
          "찾을 때마다 말이 달라 헷갈리는 것들, 공식 발표 직접 확인해서 쉽게 풀어드릴게요.\n"
@@ -52,7 +54,7 @@ with sync_playwright() as p:
     fr = page.frame(name="papermain")
     if not ({"--intro-only", "--profile-only"} & set(sys.argv)): upload(page, fr, "_btnMobileTitleImageUpload", A / "cover_mobile.png", "COVER")
     fr = page.frame(name="papermain")
-    fr.fill("#frmIntroduce", INTRO); time.sleep(0.8)
+    if "--cover-only" not in sys.argv: fr.fill("#frmIntroduce", INTRO); time.sleep(0.8)  # 새 블로그는 커버만
     page.screenshot(path=str(D / "brand_before_confirm.png"), full_page=True)
     print("IMGS", fr.locator("#profile_161").get_attribute("src")[:70], "|", fr.locator("#mobile_title_image").get_attribute("src")[:70], flush=True)
     if "--save" in sys.argv: fr.locator("input._btnConfirm").first.click(); time.sleep(4)

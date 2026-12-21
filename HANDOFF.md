@@ -1,5 +1,12 @@
 # HANDOFF — 네이버 블로그 "두리살림 연구소" (blog.naver.com/two-of-us-wedding)
 
+## ⛔ 운영 중단 (2026-12-21, 사용자 지시: "새블로그에 집중하고 옛블로그는 그냥 냅둬 올리지마 더")
+- **이 블로그에 새 글을 쓰거나 예약하지 말 것.** run_daily.ps1·run_ci.py 실행 금지. 사용자가 다시 하자고 할 때만 재개.
+- 끈 것: PC 작업 NaverBlogAutoPost_1900·_1300·NaverBlogStats_2320, GitHub blog-maintenance(통계·인스타 카드·주간 AI 점검). 재개는 Enable-ScheduledTask / `gh workflow enable blog-maintenance`.
+- 네이버에 이미 예약된 3편(12/22·23·24 19:00)은 남아 있음. 취소는 삭제라서 사용자 확인 대기.
+- post.py·common.py·make_cards.py·stock_photo.py·daily_prompt.md는 새 블로그 ../money_blog가 계속 쓰므로 지우지 말 것.
+- 아래 내용은 중단 전 기록.
+
 ## 지금 상태 (2026-12-15 23:15 KST)
 - (2026-12-21 밤) 12/24 예약 재시도 2회 → 둘 다 브라우저 시작 단계에서 실패: "기존 브라우저 세션에서 여는 중" = `profile/`을 다른 크롬 창(아마 relogin 창)이 쓰고 있음. 원고는 lint 100 그대로. common.py/login.py에 계정 확인(WRONG_ACCOUNT) 추가됨(미커밋 상태로 발견).
 - (2026-12-21 23:15) **계정 섞임의 원인**: 새 블로그(money_blog) 실행 때 common.ensure_login이 새 계정 쿠키를 auth_state.json에 덮어씀. 수정함: NAVER_PROFILE이 있으면 저장 안 함, 계정이 BLOG_ID와 다르면 WRONG_ACCOUNT로 중단, login.py는 틀린 계정이면 쿠키를 비우고 다시 로그인받음. 23:17 재로그인 완료('로그인 상태 유지' 확인, login.py가 미리 켜 줌), **12/24 19:00 예약 성공**. 12/25부터는 run_daily가 채움. 아래 12/18~12/21의 계정 불일치·12/24 실패 기록은 해결됨.

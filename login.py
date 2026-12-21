@@ -20,6 +20,13 @@ with sync_playwright() as p:
         print("WRONG_ACCOUNT: 다른 계정이라 다시 로그인합니다", flush=True)
         ctx.clear_cookies()
     page.goto("https://nid.naver.com/nidlogin.login")
+    try:  # '로그인 상태 유지'를 미리 켜 둔다 (아이디·비밀번호는 사람이 입력)
+        keep = page.locator("#keep, input[name=nvlong]").first
+        if not keep.is_checked(timeout=5000):
+            page.get_by_text("로그인 상태 유지", exact=True).first.click(timeout=5000)
+        print("KEEP", keep.is_checked(), flush=True)
+    except Exception as e:
+        print("KEEP_ERR", str(e)[:200], [x for x in page.evaluate("() => Array.from(document.querySelectorAll('input[type=checkbox],[role=checkbox]')).map(e => e.outerHTML.slice(0,160))")], flush=True)
     print("=" * 60)
     print("브라우저 창에서 직접 로그인해 주세요 (최대 10분 대기)")
     print("★ 로그인 버튼 누르기 전에 [로그인 상태 유지]를 꼭 체크하세요 ★")

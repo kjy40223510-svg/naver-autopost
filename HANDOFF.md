@@ -1,8 +1,14 @@
 # HANDOFF — 네이버 블로그 "두리살림 연구소" (blog.naver.com/two-of-us-wedding)
 
 ## 지금 상태 (2026-12-15 23:15 KST)
+- (2026-12-21 23:15) **계정 섞임의 원인**: 새 블로그(money_blog) 실행 때 common.ensure_login이 새 계정 쿠키를 auth_state.json에 덮어씀. 수정함: NAVER_PROFILE이 있으면 저장 안 함, 계정이 BLOG_ID와 다르면 WRONG_ACCOUNT로 중단, login.py는 틀린 계정이면 쿠키를 비우고 다시 로그인받음. **남은 일은 사용자의 재로그인(relogin.ps1)뿐**, 그 뒤 12/24 예약(아래 00).
+- (2026-12-21 fallback 실행) 요청된 12/24 19:00 예약은 수행하지 않음: 기존 예약 원고 `posts/20261224_1900_beotimmok_move_news.html` 재사용 확인, 1,027자, 리뷰 90/lint 100. `posts/log.csv`에 같은 날짜 FAILED가 이미 2건이며 HANDOFF의 계정 불일치 경고가 해소되지 않음. `keyword_score.py`는 API_MISSING, `keywords.py` 자동완성에서 “버팀목 전세대출 이사갈때” 확인.
+- (2026-12-21 23시) 같은 12/24 원고로 예약 재시도 1회 → 똑같이 실패(post.py:218, #personalNoticeLayer). 아직 재로그인 안 된 상태로 판단하고 중단. **12/24 예약이 비어 있음. 재로그인 전에는 run_daily 예약도 모두 실패함.**
+- (2026-12-20 세션2) **원인 확정: PC 브라우저 profile/이 다른 네이버 계정(블로그 `wedding_master93`, 별명 "돈꿀팁")으로 로그인돼 있음.** `?Redirect=Write`가 그 블로그 홈으로 떨어지고(블로그씨 공지 = #personalNoticeLayer), `PostWriteForm.naver?blogId=two-of-us-wedding`도 `blog.naver.com/wedding_master93`로 튕김. 잘못된 블로그 발행 위험 때문에 중단, post.py 임시 수정은 모두 되돌림. 12/24 줄은 여전히 FAILED.
+- (2026-12-20) 12/24 예약용 새 원고 `posts/20261224_1900_beotimmok_move_news.html` 작성, 키워드 자동완성 확인, 공식 출처 2개, 심사 90/100·lint 100. 예약 명령 2회 모두 `#personalNoticeLayer`가 제목 입력을 가로막아 실패. 새 행은 `posts/log.csv`에 `FAILED`로 기록.
+- (2026-12-18 13:31 KST) 12/24 원고 예약 재시도 2회 추가 실패. 모두 `LOGIN_OK` 뒤 `post.py:213`에서 `fr=None` (에디터 iframe 미로딩); `posts/log.csv`의 12/24 줄은 `FAILED`. 자동 심사 88/lint 100, 본문 1,160자. 키워드 API 키 없음, 자동완성 확인. agent-reach도 browser-lock 권한 오류.
 - 문제: 12/7 이후 글 대부분이 네이버 **검색 누락**(본문 문장 검색 등록 3/23). 원인 추정 = 12/7 전후 하루 5편+재발행+삭제 시도 → 양산 판정. 회복 대기 중.
-- 발행: **PC에서만** 네이버 로그인. PC가 `run_ci.py --ahead 6`로 7일 치를 네이버 **예약 발행(매일 19:00)** → PC 꺼져도 발행됨. 12/19까지 예약(12/19 작성 중).
+- 발행: **PC에서만** 네이버 로그인. PC가 `run_ci.py --ahead 6`로 7일 치를 네이버 **예약 발행(매일 19:00)** → PC 꺼져도 발행됨. 12/23까지 예약 완료(12/23 전세자금대출 연말정산 vs 월세 세액공제 VS·세금·연말정산, 12/17 PC 예약 · 심사 87/lint 96). 다음 예약은 12/24부터(우선 카테고리 신혼부부 대출·혼수 가전, 형식은 CHECK·CASE·VS 외).
 - 서버(GitHub Actions, 로그인 없음) 매일 23:50: resolve_scheduled(RSS로 SCHEDULED→PUBLISHED) → index_check(검색 노출·등록) → insights.md → 인스타 카드(ig_post.py, 12/15 정상 게시 확인).
 - 월요일: 서버 Claude가 weekly_review.md → stats/strategy.md (실험 1~2개/주, 실험표 누적).
 - 대체 실행: run_ci.py의 agent() — Claude 실패/한도 소진 시 Codex(ChatGPT 로그인, `codex exec` workspace-write+network)로 1회 대체. Codex로 네이버 에디터 열기까지 검증(12/15). Gemini CLI는 설정이 API키 방식이라 미사용.
@@ -11,6 +17,9 @@
 - 마지막 커밋: 이 파일 커밋 (git log -1).
 
 ## 다음 할 일
+000. 사용자가 PC에서 `.\relogin.ps1`로 **two-of-us-wedding 계정**으로 다시 로그인('로그인 상태 유지' 체크). 그 뒤 아래 00 명령으로 재시도. (ensure_login은 "로그인됨"만 보고 계정은 확인 안 함 — 계정 확인 추가 검토)
+00. 재로그인 후 예약 재시도: `python post.py posts/20261224_1900_beotimmok_move_news.html --publish --schedule "2026-12-24 19:00"`. 성공하면 `posts/log.csv`의 새 원고 행을 `SCHEDULED`로 갱신.
+01. 기존 `fr=None` 문제는 iframe 이름 부착 전 조회가 원인. `content_frame()` 수정으로 해결 확인.
 0. 사용자는 매일 `stats/engage_list.md`(이웃 소통 10명, 서버 23:50 생성)를 보고 직접 댓글·서로이웃. 자동 댓글/신청 금지.
 1. 매일: `git pull` 후 `stats/insights.md` 확인 — 검색 등록률(index_body)이 3/23에서 오르는지가 핵심 지표.
 2. 12/20~21: 등록률 변화 판단. 그대로면 사용자에게 '고객센터 검색 누락 문의' 재권유 + 글쓰기 방식 추가 변경 제안.

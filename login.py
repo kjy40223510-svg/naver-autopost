@@ -4,6 +4,7 @@
 import json, os, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from common import my_blog, BLOG_ID
 
 PROFILE = Path(os.environ.get("NAVER_PROFILE") or Path(__file__).parent / "profile")
 ok = False
@@ -15,6 +16,9 @@ with sync_playwright() as p:
     aut = [c for c in ctx.cookies("https://naver.com") if c["name"] == "NID_AUT"]
     if aut and aut[0].get("expires", -1) <= 0:
         page.goto("https://nid.naver.com/nidlogin.logout"); time.sleep(2)
+    if aut and my_blog(page) != BLOG_ID:  # 다른 계정이면 이 프로필의 쿠키만 비운다(다른 프로필 세션은 그대로)
+        print("WRONG_ACCOUNT: 다른 계정이라 다시 로그인합니다", flush=True)
+        ctx.clear_cookies()
     page.goto("https://nid.naver.com/nidlogin.login")
     print("=" * 60)
     print("브라우저 창에서 직접 로그인해 주세요 (최대 10분 대기)")
@@ -24,6 +28,9 @@ with sync_playwright() as p:
         aut = [c for c in ctx.cookies("https://naver.com") if c["name"] == "NID_AUT"]
         if aut:
             time.sleep(3)
+            if my_blog(page) != BLOG_ID:
+                print(f"WRONG_ACCOUNT: {BLOG_ID} 아이디로 로그인해야 해요. 저장하지 않았어요.", flush=True)
+                ctx.clear_cookies(); break
             (Path(__file__).parent / "auth_state.json").write_text(json.dumps(ctx.storage_state(), ensure_ascii=False), encoding="utf-8")
             if aut[0].get("expires", -1) > 0:
                 ok = True

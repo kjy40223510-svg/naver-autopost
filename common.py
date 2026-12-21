@@ -1,5 +1,5 @@
 """공통: 브라우저 실행 + 로그인 보장. 비밀번호는 다루지 않고, 사용자가 창에서 직접 로그인한다."""
-import json, os, time
+import json, os, re, time
 from pathlib import Path
 
 BASE = Path(__file__).parent
@@ -24,6 +24,13 @@ def logged_in(ctx):
     return "NID_AUT" in names and "NID_SES" in names
 
 
+def my_blog(page):
+    """지금 로그인된 계정의 블로그 ID (모르면 None)."""
+    page.goto("https://blog.naver.com/MyBlog.naver"); time.sleep(3)
+    m = re.search(r"blog\.naver\.com/([A-Za-z0-9_-]+)/?(?:\?.*)?$", page.url)
+    return m.group(1) if m else None
+
+
 def ensure_login(ctx, page, wait_sec=600):
     page.goto("https://www.naver.com")
     time.sleep(2)
@@ -39,5 +46,9 @@ def ensure_login(ctx, page, wait_sec=600):
         else:
             raise SystemExit("LOGIN_TIMEOUT")
         time.sleep(2)
-    STATE.write_text(json.dumps(ctx.storage_state(), ensure_ascii=False), encoding="utf-8")
+    blog = my_blog(page)
+    if blog != BLOG_ID:
+        raise SystemExit(f"WRONG_ACCOUNT: {blog} 로 로그인돼 있음 ({BLOG_ID} 필요)")
+    if not os.environ.get("NAVER_PROFILE"):  # 별도 프로필(새 블로그)의 쿠키로 옛 블로그 저장 파일을 덮어쓰지 않는다
+        STATE.write_text(json.dumps(ctx.storage_state(), ensure_ascii=False), encoding="utf-8")
     print("LOGIN_OK", flush=True)

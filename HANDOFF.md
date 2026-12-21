@@ -3,7 +3,7 @@
 ## ⛔ 운영 중단 (2026-12-21, 사용자 지시: "새블로그에 집중하고 옛블로그는 그냥 냅둬 올리지마 더")
 - **이 블로그에 새 글을 쓰거나 예약하지 말 것.** run_daily.ps1·run_ci.py 실행 금지. 사용자가 다시 하자고 할 때만 재개.
 - 끈 것: PC 작업 NaverBlogAutoPost_1900·_1300·NaverBlogStats_2320, GitHub blog-maintenance(통계·인스타 카드·주간 AI 점검). 재개는 Enable-ScheduledTask / `gh workflow enable blog-maintenance`.
-- 네이버에 이미 예약된 3편(12/22·23·24 19:00)은 남아 있음. 취소는 삭제라서 사용자 확인 대기.
+- 예약돼 있던 3편(12/22·23·24 19:00)은 사용자 승인으로 12/21 취소함. 네이버 예약 0건 확인, 원고는 posts/에 있음.
 - post.py·common.py·make_cards.py·stock_photo.py·daily_prompt.md는 새 블로그 ../money_blog가 계속 쓰므로 지우지 말 것.
 - 아래 내용은 중단 전 기록.
 
